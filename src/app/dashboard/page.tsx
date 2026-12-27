@@ -47,7 +47,7 @@ function Card({ children, className, delay = 0 }: { children: React.ReactNode; c
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.3 }}
       className={cn(
-        "relative overflow-hidden rounded-[10px] border border-neutral-200 bg-white p-4 shadow-sm shadow-neutral-900/[0.03] sm:p-5",
+        "relative overflow-hidden rounded-[var(--radius-control)] border border-neutral-200 bg-white p-4 shadow-sm shadow-neutral-900/[0.03] sm:p-5",
         className
       )}
       style={{ animationDelay: `${delay * 1000}ms` }}
@@ -60,7 +60,7 @@ function Card({ children, className, delay = 0 }: { children: React.ReactNode; c
 function CardHeader({ icon: Icon, label, color = "text-neutral-500" }: { icon: typeof Compass; label: string; color?: string }) {
   return (
     <div className="mb-3 flex items-center gap-2.5">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-neutral-100 ">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-neutral-100 ">
         <Icon className={cn("h-4 w-4", color)} />
       </div>
       <h3 className="text-[13px] font-bold tracking-tight text-neutral-900 ">{label}</h3>
@@ -94,7 +94,7 @@ function WelcomeHero() {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="relative overflow-hidden rounded-[10px] bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-500 p-5 text-white shadow-sm sm:p-6"
+      className="relative overflow-hidden rounded-[var(--radius-control)] bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-500 p-5 text-white shadow-sm sm:p-6"
     >
       <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full bg-white/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 right-24 h-44 w-44 rounded-full bg-white/10 blur-3xl" />
@@ -115,7 +115,7 @@ function WelcomeHero() {
             <Link
               key={k.label}
               href={k.href}
-              className="rounded-[10px] bg-white/10 px-3 py-2.5 ring-1 ring-inset ring-white/20 backdrop-blur-sm transition-colors hover:bg-white/20 sm:min-w-[100px]"
+              className="rounded-[var(--radius-control)] bg-white/10 px-3 py-2.5 ring-1 ring-inset ring-white/20 backdrop-blur-sm transition-colors hover:bg-white/20 sm:min-w-[100px]"
             >
               <p className="text-[10px] font-medium uppercase tracking-wide text-white/70">{k.label}</p>
               <p className="mt-0.5 truncate text-lg font-bold tracking-tight tabular-nums">{k.value}</p>
@@ -135,7 +135,7 @@ function MissionSection() {
     <Card delay={0.03} className="bg-gradient-to-r from-blue-50/70 to-white">
       <div className="absolute inset-y-0 left-0 w-1 bg-blue-500" />
       <div className="flex items-start gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-blue-100">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-blue-100">
           <Quote className="h-4 w-4 text-blue-600" />
         </div>
         {mission ? (
@@ -217,7 +217,7 @@ function FocusFlowSection({ className }: { className?: string }) {
     <Card delay={0.05} className={cn("overflow-visible", className)}>
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-amber-100 ">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-amber-100 ">
             <Zap className="h-4 w-4 text-amber-500" />
           </div>
           <div>
@@ -277,10 +277,10 @@ function FocusFlowSection({ className }: { className?: string }) {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="mb-1.5 flex items-center gap-2.5 rounded-[10px] border border-neutral-100 bg-white px-3 py-2 .03]"
+                      className="mb-1.5 flex items-center gap-2.5 rounded-[var(--radius-control)] border border-neutral-100 bg-white px-3 py-2 .03]"
                     >
                       <button onClick={() => handleComplete(t)} className="shrink-0">
-                        <span className={cn("flex h-4 w-4 items-center justify-center rounded-[10px] border transition-colors", g.box)} />
+                        <span className={cn("flex h-4 w-4 items-center justify-center rounded-[var(--radius-control)] border transition-colors", g.box)} />
                       </button>
                       <button
                         onClick={() => handleComplete(t)}
@@ -309,7 +309,7 @@ function FocusFlowSection({ className }: { className?: string }) {
 
 /* ── Health Track (habits + sleep + challenges) ──────── */
 const rowBase =
-  "flex w-full items-center gap-2.5 rounded-[10px] border border-neutral-100 bg-white px-3 py-2 text-left transition-colors hover:bg-neutral-50 .03]"
+  "flex w-full items-center gap-2.5 rounded-[var(--radius-control)] border border-neutral-100 bg-white px-3 py-2 text-left transition-colors hover:bg-neutral-50 .03]"
 
 function HabitsChallengesSection({ className }: { className?: string }) {
   const habits = useHabitStore((s) => s.habits)
@@ -359,7 +359,7 @@ function HabitsChallengesSection({ className }: { className?: string }) {
     <Card delay={0.1} className={cn("overflow-visible", className)}>
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-pink-100 ">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-pink-100 ">
             <Heart className="h-4 w-4 text-pink-500" />
           </div>
           <h3 className="text-sm font-bold tracking-tight text-neutral-900 ">Health Track</h3>
@@ -379,7 +379,7 @@ function HabitsChallengesSection({ className }: { className?: string }) {
         </Link>
       ) : (
         <>
-          <div className="mb-4 flex items-center gap-3 rounded-[10px] border border-pink-100 bg-pink-50/60 px-3.5 py-3 ">
+          <div className="mb-4 flex items-center gap-3 rounded-[var(--radius-control)] border border-pink-100 bg-pink-50/60 px-3.5 py-3 ">
             <div className="relative h-12 w-12 shrink-0">
               <svg viewBox="0 0 48 48" className="h-12 w-12 -rotate-90">
                 <circle cx="24" cy="24" r={R} fill="none" strokeWidth="5" className="stroke-pink-100 " />
@@ -429,12 +429,12 @@ function HabitsChallengesSection({ className }: { className?: string }) {
                   return (
                     <button key={h.id} onClick={() => toggleDay(h.id, today)} className={rowBase}>
                       <span className={cn(
-                        "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[10px] border-2 transition-all",
+                        "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border-2 transition-all",
                         done ? c.check : c.box
                       )}>
                         {done && <Check className="h-3 w-3" />}
                       </span>
-                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-[10px]", c.tile)}>
+                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-control)]", c.tile)}>
                         <Icon className="h-3 w-3" />
                       </span>
                       <span className={cn("min-w-0 flex-1 truncate text-[13px] font-medium", done ? "text-neutral-400 line-through " : "text-neutral-800 ")}>
@@ -458,12 +458,12 @@ function HabitsChallengesSection({ className }: { className?: string }) {
             </div>
             <button onClick={toggleSleep} className={rowBase}>
               <span className={cn(
-                "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[10px] border-2 transition-all",
+                "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border-2 transition-all",
                 todaySleep ? "border-indigo-400 bg-indigo-500 text-white" : "border-indigo-400/70"
               )}>
                 {todaySleep && <Check className="h-3 w-3" />}
               </span>
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[10px] bg-indigo-100 text-indigo-600 ">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-indigo-100 text-indigo-600 ">
                 <Moon className="h-3 w-3" />
               </span>
               <span className={cn("min-w-0 flex-1 truncate text-[13px] font-medium", todaySleep ? "text-neutral-400 line-through " : "text-neutral-800 ")}>
@@ -492,12 +492,12 @@ function HabitsChallengesSection({ className }: { className?: string }) {
                   return (
                     <button key={c.id} onClick={() => toggleDayC(c.id, todayDay!.day)} className={rowBase}>
                       <span className={cn(
-                        "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[10px] border-2 transition-all",
+                        "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[var(--radius-control)] border-2 transition-all",
                         done ? "border-rose-400 bg-rose-500 text-white" : "border-rose-400/70"
                       )}>
                         {done && <Check className="h-3 w-3" />}
                       </span>
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[10px] bg-pink-100 text-pink-600 ">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-pink-100 text-pink-600 ">
                         <Trophy className="h-3 w-3" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -589,13 +589,13 @@ function FinanceSection({ className }: { className?: string }) {
       </div>
 
       <div className="mt-3 mb-4 grid grid-cols-2 gap-2.5">
-        <div className="rounded-[10px] border border-neutral-100 bg-neutral-50/60 p-3 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-100 bg-neutral-50/60 p-3 ">
           <div className="flex items-center gap-1.5 text-[10px] font-medium text-neutral-400">
             <ArrowUpRight className="h-3 w-3 text-green-500" /> Income
           </div>
           <p className="mt-1 truncate text-sm font-bold text-neutral-900 ">₹{totalIncome.toLocaleString("en-IN")}</p>
         </div>
-        <div className="rounded-[10px] border border-neutral-100 bg-neutral-50/60 p-3 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-100 bg-neutral-50/60 p-3 ">
           <div className="flex items-center gap-1.5 text-[10px] font-medium text-neutral-400">
             <ArrowDownRight className="h-3 w-3 text-rose-500" /> Expenses
           </div>
@@ -610,25 +610,25 @@ function FinanceSection({ className }: { className?: string }) {
               <ComposedChart data={monthlyData} margin={{ top: 6, right: 4, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="cf-income" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#22c55e" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#22c55e" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="var(--v2-green)" stopOpacity={0.3} />
+                    <stop offset="100%" stopColor="var(--v2-green)" stopOpacity={0.02} />
                   </linearGradient>
                   <linearGradient id="cf-expense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#f43f5e" stopOpacity={0.26} />
-                    <stop offset="100%" stopColor="#f43f5e" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="var(--v2-red)" stopOpacity={0.26} />
+                    <stop offset="100%" stopColor="var(--v2-red)" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#a3a3a3" }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 10, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} />
                 <YAxis hide />
                 <Tooltip
-                  contentStyle={{ borderRadius: 10, border: "1px solid #e5e5e5", fontSize: 12, boxShadow: "0 8px 24px rgba(0,0,0,0.08)" }}
+                  contentStyle={{ borderRadius: "var(--radius-control)", border: "1px solid var(--border)", fontSize: 12, boxShadow: "var(--shadow-floating)" }}
                   formatter={(value) => `₹${Number(value ?? 0).toLocaleString("en-IN")}`}
-                  cursor={{ stroke: "#a3a3a3", strokeDasharray: "3 3" }}
+                  cursor={{ stroke: "var(--text-muted)", strokeDasharray: "3 3" }}
                 />
-                <Area type="monotone" dataKey="expense" name="Expense" stroke="#f43f5e" strokeWidth={2} fill="url(#cf-expense)" dot={false} activeDot={{ r: 3 }} />
-                <Area type="monotone" dataKey="income" name="Income" stroke="#22c55e" strokeWidth={2} fill="url(#cf-income)" dot={false} activeDot={{ r: 3 }} />
-                <Line type="monotone" dataKey="net" name="Net" stroke="#9ca3af" strokeWidth={2.5} strokeDasharray="4 3" dot={false} activeDot={{ r: 4 }} />
+                <Area type="monotone" dataKey="expense" name="Expense" stroke="var(--v2-red)" strokeWidth={2} fill="url(#cf-expense)" dot={false} activeDot={{ r: 3 }} />
+                <Area type="monotone" dataKey="income" name="Income" stroke="var(--v2-green)" strokeWidth={2} fill="url(#cf-income)" dot={false} activeDot={{ r: 3 }} />
+                <Line type="monotone" dataKey="net" name="Net" stroke="var(--text-muted)" strokeWidth={2.5} strokeDasharray="4 3" dot={false} activeDot={{ r: 4 }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -652,7 +652,7 @@ function FinanceSection({ className }: { className?: string }) {
         <div className="mt-3 space-y-1">
           <span className="text-[10px] font-medium text-neutral-400">Recent</span>
           {recentExpenses.map((e) => (
-            <div key={e.id} className="flex items-center justify-between rounded-[10px] px-2 py-1.5 transition-colors hover:bg-neutral-50">
+            <div key={e.id} className="flex items-center justify-between rounded-[var(--radius-control)] px-2 py-1.5 transition-colors hover:bg-neutral-50">
               <span className="text-xs text-neutral-600 truncate ">{e.description}</span>
               <span className="text-xs font-medium text-neutral-600 shrink-0 ml-2 ">-₹{e.amount.toLocaleString("en-IN")}</span>
             </div>
@@ -665,9 +665,9 @@ function FinanceSection({ className }: { className?: string }) {
 
 /* ── Investments ─────────────────────────────────────── */
 const investmentGrads: Record<string, { grad: string; solid: string }> = {
-  Stocks: { grad: "url(#inv-stocks)", solid: "#3b82f6" },
-  "Mutual Funds": { grad: "url(#inv-mf)", solid: "#8b5cf6" },
-  SIPs: { grad: "url(#inv-sip)", solid: "#22c55e" },
+  Stocks: { grad: "url(#inv-stocks)", solid: "var(--series-1)" },
+  "Mutual Funds": { grad: "url(#inv-mf)", solid: "var(--tone-violet)" },
+  SIPs: { grad: "url(#inv-sip)", solid: "var(--v2-green)" },
 }
 
 function InvestmentsSection({ className }: { className?: string }) {
@@ -689,9 +689,9 @@ function InvestmentsSection({ className }: { className?: string }) {
     const tp = ti > 0 ? Math.round((tg / ti) * 100) : 0
 
     const alloc = [
-      { name: "Stocks", value: stockCur, invested: stockInv, color: "#3b82f6" },
-      { name: "Mutual Funds", value: mfCur, invested: mfInv, color: "#8b5cf6" },
-      { name: "SIPs", value: sipCur, invested: sipInv, color: "#22c55e" },
+      { name: "Stocks", value: stockCur, invested: stockInv, color: "var(--series-1)" },
+      { name: "Mutual Funds", value: mfCur, invested: mfInv, color: "var(--tone-violet)" },
+      { name: "SIPs", value: sipCur, invested: sipInv, color: "var(--v2-green)" },
     ].filter((d) => d.value > 0)
 
     return { totalCurrent: tc, investedTotal: ti, totalGain: tg, totalGainPct: tp, allocationData: alloc }
@@ -727,16 +727,16 @@ function InvestmentsSection({ className }: { className?: string }) {
                 <PieChart>
                   <defs>
                     <linearGradient id="inv-stocks" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#60a5fa" />
-                      <stop offset="100%" stopColor="#2563eb" />
+                      <stop offset="0%" stopColor="var(--tone-sky)" />
+                      <stop offset="100%" stopColor="var(--link-accent)" />
                     </linearGradient>
                     <linearGradient id="inv-mf" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#c4b5fd" />
-                      <stop offset="100%" stopColor="#7c3aed" />
+                      <stop offset="0%" stopColor="var(--tone-violet)" />
+                      <stop offset="100%" stopColor="var(--tone-violet)" />
                     </linearGradient>
                     <linearGradient id="inv-sip" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#4ade80" />
-                      <stop offset="100%" stopColor="#16a34a" />
+                      <stop offset="0%" stopColor="var(--v2-green)" />
+                      <stop offset="100%" stopColor="var(--v2-green)" />
                     </linearGradient>
                   </defs>
                   <Pie
@@ -755,7 +755,7 @@ function InvestmentsSection({ className }: { className?: string }) {
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{ borderRadius: 10, border: "1px solid #e5e5e5", fontSize: 12, boxShadow: "0 8px 24px rgba(0,0,0,0.08)" }}
+                    contentStyle={{ borderRadius: "var(--radius-control)", border: "1px solid var(--border)", fontSize: 12, boxShadow: "var(--shadow-floating)" }}
                     formatter={(value) => `₹${Number(value ?? 0).toLocaleString("en-IN")}`}
                   />
                 </PieChart>
@@ -832,12 +832,12 @@ function InvestmentsSection({ className }: { className?: string }) {
               <span className="mb-1.5 block px-0.5 text-[10px] font-medium text-neutral-400">Top Stocks</span>
               <div className="space-y-1">
                 {topMovers.map((s) => (
-                  <div key={s.name} className="flex items-center justify-between rounded-[10px] px-2 py-1.5 transition-colors hover:bg-neutral-50">
+                  <div key={s.name} className="flex items-center justify-between rounded-[var(--radius-control)] px-2 py-1.5 transition-colors hover:bg-neutral-50">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-medium text-neutral-700 ">{s.name}</p>
                       <p className="text-[10px] text-neutral-400">₹{s.inv.toLocaleString("en-IN")} invested</p>
                     </div>
-                    <span className={cn("ml-2 shrink-0 rounded-[10px] px-1.5 py-0.5 text-[10px] font-bold", s.pct >= 0 ? "bg-green-100 text-green-700 " : "bg-rose-100 text-rose-600 ")}>
+                    <span className={cn("ml-2 shrink-0 rounded-[var(--radius-control)] px-1.5 py-0.5 text-[10px] font-bold", s.pct >= 0 ? "bg-green-100 text-green-700 " : "bg-rose-100 text-rose-600 ")}>
                       {s.pct >= 0 ? "+" : "−"}{Math.abs(s.pct)}%
                     </span>
                   </div>

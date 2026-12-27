@@ -24,7 +24,7 @@ export function HabitTodayPanel() {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-        className="card-modern glass rounded-[10px] p-5"
+        className="card-modern glass rounded-[var(--radius-control)] p-5"
       >
         <div className="flex items-center justify-between mb-4">
           <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Today&apos;s Progress</span>
@@ -33,7 +33,7 @@ export function HabitTodayPanel() {
         <div className="flex items-center gap-4 mb-4">
           <div className="relative flex h-16 w-16 items-center justify-center">
             <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="28" fill="none" stroke="#e5e5e5" strokeWidth="4" className="" />
+              <circle cx="32" cy="32" r="28" fill="none" stroke="var(--border)" strokeWidth="4" className="" />
               <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"
                 strokeDasharray={`${stats.rate * 1.76} 176`} className="text-neutral-900 " />
             </svg>
@@ -58,7 +58,7 @@ export function HabitTodayPanel() {
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
-        className="card-modern glass rounded-[10px] p-5"
+        className="card-modern glass rounded-[var(--radius-control)] p-5"
       >
         <div className="flex items-center justify-between mb-4">
           <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Challenge Progress</span>

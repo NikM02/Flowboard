@@ -130,7 +130,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const root = document.documentElement
     root.classList.remove("dark")
-    if (colorTheme === "dark") root.classList.add("dark")
+    root.dataset.theme = colorTheme
   }, [colorTheme])
 
   useEffect(() => {
@@ -165,7 +165,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   if (!authChecked) {
     return (
-      <div className="fixed inset-0 z-[200] flex items-center justify-center bg-white ">
+      <div className="fixed inset-0 z-[200] flex items-center justify-center bg-background ">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-8 w-8 animate-spin text-neutral-400 " />
           <p className="text-sm font-medium text-neutral-500 ">Loading...</p>
@@ -180,7 +180,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   if (dataLoading) {
     return (
-      <div className="fixed inset-0 z-[200] flex items-center justify-center bg-white ">
+      <div className="fixed inset-0 z-[200] flex items-center justify-center bg-background ">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-8 w-8 animate-spin text-neutral-400 " />
           <p className="text-sm font-medium text-neutral-500 ">Syncing data...</p>
@@ -190,7 +190,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-neutral-50 ">
+    <div className="flex h-screen overflow-hidden bg-background ">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

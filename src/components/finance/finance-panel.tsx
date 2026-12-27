@@ -43,27 +43,27 @@ const expenseCategories: { value: ExpenseCategory; label: string }[] = [
 ]
 
 const categoryColors: Record<ExpenseCategory, string> = {
-  food: "#ff9f0a",
-  transport: "#0a84ff",
-  housing: "#5856d6",
-  utilities: "#30b0c7",
-  entertainment: "#bf5af2",
-  healthcare: "#ff453a",
-  shopping: "#ff2d55",
-  education: "#34c759",
-  other: "#8e8e93",
+  food: "var(--v2-amber)",
+  transport: "var(--series-1)",
+  housing: "var(--tone-violet)",
+  utilities: "var(--tone-teal)",
+  entertainment: "var(--tone-orchid)",
+  healthcare: "var(--v2-red)",
+  shopping: "var(--tone-orchid)",
+  education: "var(--v2-green)",
+  other: "var(--text-muted)",
 }
 
 function CategoryChip({ category, label }: { category: ExpenseCategory | "overall"; label?: string }) {
-  const color = category === "overall" ? "#0066cc" : categoryColors[category]
+  const color = category === "overall" ? "var(--link-accent)" : categoryColors[category]
   return (
-    <span className="inline-flex items-center gap-1 rounded-[10px] px-2 py-0.5 text-[10px] font-semibold" style={{ color, backgroundColor: `${color}1a` }}>
+    <span className="inline-flex items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-[10px] font-semibold" style={{ color, backgroundColor: `${color}1a` }}>
       {label || category}
     </span>
   )
 }
 
-const PIE_COLORS = ["#0a84ff", "#34c759", "#bf5af2", "#ff9f0a", "#ff453a", "#30b0c7", "#5856d6", "#ffd60a", "#ff2d55"]
+const PIE_COLORS = ["var(--series-1)", "var(--v2-green)", "var(--tone-orchid)", "var(--v2-amber)", "var(--v2-red)", "var(--tone-teal)", "var(--tone-violet)", "var(--v2-amber)", "var(--tone-orchid)"]
 
 const incomeSources: { value: IncomeSource; label: string }[] = [
   { value: "job", label: "Job" },
@@ -75,18 +75,18 @@ const incomeSources: { value: IncomeSource; label: string }[] = [
 ]
 
 const incomeColors: Record<IncomeSource, string> = {
-  job: "#0a84ff",
-  youtube: "#ff453a",
-  digital: "#34c759",
-  website: "#5856d6",
-  freelance: "#ff9f0a",
-  other: "#8e8e93",
+  job: "var(--series-1)",
+  youtube: "var(--v2-red)",
+  digital: "var(--v2-green)",
+  website: "var(--tone-violet)",
+  freelance: "var(--v2-amber)",
+  other: "var(--text-muted)",
 }
 
 function IncomeChip({ source }: { source: IncomeSource }) {
   const color = incomeColors[source]
   return (
-    <span className="shrink-0 rounded-[10px] px-2 py-1 text-xs font-medium capitalize" style={{ color, backgroundColor: `${color}1a` }}>
+    <span className="shrink-0 rounded-[var(--radius-control)] px-2 py-1 text-xs font-medium capitalize" style={{ color, backgroundColor: `${color}1a` }}>
       {source}
     </span>
   )
@@ -140,15 +140,15 @@ function OverviewTab() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-[10px] border border-emerald-200 bg-emerald-50 p-5 ">
+        <div className="rounded-[var(--radius-control)] border border-emerald-200 bg-emerald-50 p-5 ">
           <p className="text-xs text-emerald-600 ">Total Income</p>
           <p className="text-2xl font-bold text-emerald-600 ">₹{totalIncome.toLocaleString()}</p>
         </div>
-        <div className="rounded-[10px] border border-red-200 bg-red-50 p-5 ">
+        <div className="rounded-[var(--radius-control)] border border-red-200 bg-red-50 p-5 ">
           <p className="text-xs text-red-500">Total Expenses</p>
           <p className="text-2xl font-bold text-red-500">₹{totalExpenses.toLocaleString()}</p>
         </div>
-        <div className={cn("rounded-[10px] border p-5", net >= 0 ? "border-emerald-200 bg-emerald-50 " : "border-red-200 bg-red-50 ")}>
+        <div className={cn("rounded-[var(--radius-control)] border p-5", net >= 0 ? "border-emerald-200 bg-emerald-50 " : "border-red-200 bg-red-50 ")}>
           <p className="text-xs text-neutral-500">Net Cash Flow</p>
           <p className={cn("text-2xl font-bold", net >= 0 ? "text-emerald-600 " : "text-red-500")}>
             ₹{net.toLocaleString()}
@@ -158,7 +158,7 @@ function OverviewTab() {
 
       {categoryData.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[10px] border border-neutral-200/50 bg-white p-5 ">
+          <div className="rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-5 ">
             <h3 className="mb-4 font-semibold text-neutral-900 ">Expense Breakdown</h3>
             <ResponsiveContainer width="100%" height={240}>
               <PieChart>
@@ -185,7 +185,7 @@ function OverviewTab() {
           </div>
 
           {monthlyData.length > 0 && (
-            <div className="rounded-[10px] border border-neutral-200/50 bg-white p-5 ">
+            <div className="rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-5 ">
               <h3 className="mb-4 font-semibold text-neutral-900 ">Monthly Trend</h3>
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={monthlyData}>
@@ -205,7 +205,7 @@ function OverviewTab() {
       )}
 
       {categoryData.length === 0 && monthlyData.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-[10px] border-2 border-dashed border-neutral-200 py-16 ">
+        <div className="flex flex-col items-center justify-center rounded-[var(--radius-control)] border-2 border-dashed border-neutral-200 py-16 ">
           <Wallet className="mb-3 h-10 w-10 text-neutral-300 " />
           <p className="text-sm font-medium text-neutral-500 ">No data yet</p>
           <p className="mt-1 text-xs text-neutral-400 ">Add income or expenses to see charts</p>
@@ -255,7 +255,7 @@ export function IncomeTab() {
       ) : (
         <div className="space-y-2">
           {incomes.map((inc) => (
-            <div key={inc.id} className="flex items-center justify-between rounded-[10px] border border-neutral-200/50 bg-white p-3 ">
+            <div key={inc.id} className="flex items-center justify-between rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-3 ">
               <div className="flex items-center gap-3 min-w-0">
                 <IncomeChip source={inc.source} />
                 <div className="min-w-0">
@@ -265,10 +265,10 @@ export function IncomeTab() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-sm font-semibold text-emerald-600 ">₹{inc.amount.toLocaleString()}</span>
-                <button onClick={() => openEdit(inc)} className="rounded-[10px] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
+                <button onClick={() => openEdit(inc)} className="rounded-[var(--radius-control)] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
-                <button onClick={() => deleteIncome(inc.id)} className="rounded-[10px] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
+                <button onClick={() => deleteIncome(inc.id)} className="rounded-[var(--radius-control)] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -276,7 +276,7 @@ export function IncomeTab() {
           ))}
         </div>
       )}
-      <div className="rounded-[10px] border border-emerald-200 bg-emerald-50 p-4 ">
+      <div className="rounded-[var(--radius-control)] border border-emerald-200 bg-emerald-50 p-4 ">
         <p className="text-xs text-emerald-600 ">Total Income</p>
         <p className="text-2xl font-bold text-emerald-600 ">₹{totalIncome.toLocaleString()}</p>
       </div>
@@ -397,7 +397,7 @@ export function ExpensesTab() {
   return (
     <div className="space-y-4">
       {catData.length > 0 && (
-        <div className="rounded-[10px] border border-neutral-200/60 bg-white p-5 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5 ">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500 ">Spending Breakdown</h3>
             <span className="text-lg font-bold text-red-500">₹{totalExpenses.toLocaleString()}</span>
@@ -455,7 +455,7 @@ export function ExpensesTab() {
       ) : (
         <div className="space-y-2">
           {expenses.map((e) => (
-            <div key={e.id} className="flex items-center justify-between rounded-[10px] border border-neutral-200/50 bg-white p-3 ">
+            <div key={e.id} className="flex items-center justify-between rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-3 ">
               <div className="flex items-center gap-3 min-w-0">
                 <CategoryChip category={e.category} label={e.category} />
                 <div className="min-w-0">
@@ -465,10 +465,10 @@ export function ExpensesTab() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-sm font-semibold text-red-500">₹{e.amount.toLocaleString()}</span>
-                <button onClick={() => openEdit(e)} className="rounded-[10px] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
+                <button onClick={() => openEdit(e)} className="rounded-[var(--radius-control)] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
-                <button onClick={() => deleteExpense(e.id)} className="rounded-[10px] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
+                <button onClick={() => deleteExpense(e.id)} className="rounded-[var(--radius-control)] p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -476,7 +476,7 @@ export function ExpensesTab() {
           ))}
         </div>
       )}
-      <div className="rounded-[10px] border border-red-200 bg-red-50 p-4 ">
+      <div className="rounded-[var(--radius-control)] border border-red-200 bg-red-50 p-4 ">
         <p className="text-xs text-red-500">Total Expenses</p>
         <p className="text-2xl font-bold text-red-500">₹{totalExpenses.toLocaleString()}</p>
       </div>
@@ -580,7 +580,7 @@ export function BudgetTab() {
         const remaining = bgt.limit - spent
         const cat = isOverall ? null : expenseCategories.find((c) => c.value === bgt.category)
         const label = isOverall ? "Overall" : cat?.label || bgt.category
-        const color = isOverall ? "#0066cc" : categoryColors[bgt.category as ExpenseCategory]
+        const color = isOverall ? "var(--link-accent)" : categoryColors[bgt.category as ExpenseCategory]
         return { ...bgt, spent, pct, remaining, label, isOverall, color }
       }),
     [budgets, expenses]
@@ -600,15 +600,15 @@ export function BudgetTab() {
     <div className="space-y-4">
       {/* Summary */}
       <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-[10px] border border-neutral-200/60 bg-white p-3 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-3 ">
           <p className="text-[10px] font-medium text-neutral-400">Budgeted</p>
           <p className="mt-0.5 truncate text-sm font-bold text-neutral-900 ">₹{totalBudget.toLocaleString()}</p>
         </div>
-        <div className="rounded-[10px] border border-neutral-200/60 bg-white p-3 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-3 ">
           <p className="text-[10px] font-medium text-neutral-400">Spent</p>
           <p className="mt-0.5 truncate text-sm font-bold text-neutral-900 ">₹{totalSpent.toLocaleString()}</p>
         </div>
-        <div className={cn("rounded-[10px] border p-3", totalRemaining >= 0 ? "border-neutral-200/60 bg-white " : "border-red-200/60 bg-red-50/60 ")}>
+        <div className={cn("rounded-[var(--radius-control)] border p-3", totalRemaining >= 0 ? "border-neutral-200/60 bg-white " : "border-red-200/60 bg-red-50/60 ")}>
           <p className="text-[10px] font-medium text-neutral-400">Remaining</p>
           <p className={cn("mt-0.5 truncate text-sm font-bold", totalRemaining >= 0 ? "text-neutral-900 " : "text-red-500")}>
             {totalRemaining >= 0 ? "" : "-"}₹{Math.abs(totalRemaining).toLocaleString()}
@@ -617,14 +617,14 @@ export function BudgetTab() {
       </div>
 
       {/* Overall progress */}
-      <div className="rounded-[10px] border border-neutral-200/60 bg-white p-3 ">
+      <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-3 ">
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-neutral-500 ">Overall used</span>
           <span className={cn("font-bold", totalPct > 100 ? "text-red-500" : totalPct > 80 ? "text-amber-500" : "text-neutral-900 ")}>{totalPct}%</span>
         </div>
         <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-neutral-100 ">
           <motion.div
-            className={cn("h-full rounded-full", totalPct > 100 ? "bg-red-500" : totalPct > 80 ? "bg-amber-500" : "bg-gradient-to-r from-[#0a84ff] to-[#34c759]")}
+            className={cn("h-full rounded-full", totalPct > 100 ? "bg-red-500" : totalPct > 80 ? "bg-amber-500" : "bg-gradient-to-r from-[var(--series-1)] to-[var(--v2-green)]")}
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(totalPct, 100)}%` }}
             transition={{ duration: 0.4 }}
@@ -634,7 +634,7 @@ export function BudgetTab() {
 
       {/* Colourful chart */}
       {budgetChartData.length > 0 && (
-        <div className="rounded-[10px] border border-neutral-200/60 bg-white p-4 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-4 ">
           <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500 ">Budget vs Spend</h3>
           <div className="mt-2 h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -660,13 +660,13 @@ export function BudgetTab() {
       </div>
 
       {budgets.length === 0 ? (
-        <p className="rounded-[10px] border border-dashed border-neutral-200 py-8 text-center text-sm text-neutral-400 ">
+        <p className="rounded-[var(--radius-control)] border border-dashed border-neutral-200 py-8 text-center text-sm text-neutral-400 ">
           No budgets set yet — add one for the overall total or per category.
         </p>
       ) : (
         <div className="space-y-2">
           {rows.map((bgt) => (
-            <div key={bgt.id} className="group rounded-[10px] border border-neutral-200/50 bg-white p-2.5 ">
+            <div key={bgt.id} className="group rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-2.5 ">
               <div className="flex items-center gap-2">
                 <CategoryChip category={bgt.category} label={bgt.label} />
                 <span className="text-[10px] text-neutral-400">{bgt.month}</span>
@@ -675,10 +675,10 @@ export function BudgetTab() {
                     ₹{bgt.spent.toLocaleString()}
                     <span className="font-normal text-neutral-400"> / ₹{bgt.limit.toLocaleString()}</span>
                   </span>
-                  <button onClick={() => { setEditId(bgt.id); setForm({ category: bgt.category, limit: bgt.limit, month: bgt.month }); setDialogOpen(true) }} aria-label="Edit budget" className="rounded-[10px] p-1 text-neutral-300 opacity-0 transition-opacity hover:bg-neutral-100 hover:text-neutral-600 group-hover:opacity-100 max-sm:opacity-100 ">
+                  <button onClick={() => { setEditId(bgt.id); setForm({ category: bgt.category, limit: bgt.limit, month: bgt.month }); setDialogOpen(true) }} aria-label="Edit budget" className="rounded-[var(--radius-control)] p-1 text-neutral-300 opacity-0 transition-opacity hover:bg-neutral-100 hover:text-neutral-600 group-hover:opacity-100 max-sm:opacity-100 ">
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
-                  <button onClick={() => deleteBudget(bgt.id)} aria-label="Delete budget" className="rounded-[10px] p-1 text-neutral-300 opacity-0 transition-opacity hover:bg-neutral-100 hover:text-neutral-600 group-hover:opacity-100 max-sm:opacity-100 ">
+                  <button onClick={() => deleteBudget(bgt.id)} aria-label="Delete budget" className="rounded-[var(--radius-control)] p-1 text-neutral-300 opacity-0 transition-opacity hover:bg-neutral-100 hover:text-neutral-600 group-hover:opacity-100 max-sm:opacity-100 ">
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -687,7 +687,7 @@ export function BudgetTab() {
                 <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-100 ">
                   <motion.div
                     className="absolute inset-y-0 left-0 rounded-full"
-                    style={{ backgroundColor: bgt.pct > 100 ? "#ff453a" : bgt.pct > 80 ? "#ff9f0a" : bgt.color }}
+                    style={{ backgroundColor: bgt.pct > 100 ? "var(--v2-red)" : bgt.pct > 80 ? "var(--v2-amber)" : bgt.color }}
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.min(bgt.pct, 100)}%` }}
                     transition={{ duration: 0.4 }}
@@ -798,7 +798,7 @@ export function ArchiveTab() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[10px] border border-neutral-200/60 bg-white p-5 ">
+      <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5 ">
         <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500 ">
           <Archive className="h-4 w-4" /> Finance Archive
         </h3>
@@ -808,7 +808,7 @@ export function ArchiveTab() {
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-[10px] border border-neutral-200/60 bg-neutral-50/60 p-3 ">
+            <div key={s.label} className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-neutral-50/60 p-3 ">
               <p className="truncate text-[10px] font-medium uppercase tracking-wide text-neutral-400">{s.label}</p>
               <p className="mt-0.5 text-lg font-bold text-neutral-900 ">{s.value}</p>
               {s.sub && <p className="truncate text-[10px] text-neutral-400">{s.sub}</p>}
@@ -861,7 +861,7 @@ export function FinancePanel() {
   return (
     <div>
 
-      <div className="mb-6 flex gap-1 overflow-x-auto rounded-[10px] bg-neutral-100 p-1 ">
+      <div className="mb-6 flex gap-1 overflow-x-auto rounded-[var(--radius-control)] bg-neutral-100 p-1 ">
         {tabs.map((t) => {
           const Icon = t.icon
           return (
@@ -869,7 +869,7 @@ export function FinancePanel() {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={cn(
-                "flex items-center gap-1.5 rounded-[10px] px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0",
+                "flex items-center gap-1.5 rounded-[var(--radius-control)] px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0",
                 tab === t.key
                   ? "bg-white text-neutral-900 shadow-sm "
                   : "text-neutral-500 hover:text-neutral-700"

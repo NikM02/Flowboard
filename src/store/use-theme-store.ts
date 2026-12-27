@@ -12,10 +12,10 @@ const THEME_KEY = "vault-color-theme-v1"
 function applyTheme(theme: ColorTheme) {
   const root = document.documentElement
   root.classList.remove("dark")
+  root.dataset.theme = theme
 
-  if (theme === "dark") {
-    
-  }
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  if (themeColor) themeColor.content = theme === "dark" ? "#29292d" : "#fcfcfc"
 
   try { localStorage.setItem(THEME_KEY, theme) } catch {}
 }

@@ -119,12 +119,12 @@ function GrowthChart({ roadmap }: { roadmap: Roadmap }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full">
         <defs>
           <linearGradient id={`g-tasks-${roadmap.id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#171717" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#171717" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="var(--foreground)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--foreground)" stopOpacity="0.02" />
           </linearGradient>
           <linearGradient id={`g-phase-${roadmap.id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.03" />
+            <stop offset="0%" stopColor="var(--tone-violet)" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="var(--tone-violet)" stopOpacity="0.03" />
           </linearGradient>
         </defs>
         {[0.25, 0.5, 0.75, 1].map((g) => (
@@ -133,13 +133,13 @@ function GrowthChart({ roadmap }: { roadmap: Roadmap }) {
         {weeks > 1 && phaseCum[weeks - 1] > 0 && (
           <>
             <path d={area(phaseCum)} fill={`url(#g-phase-${roadmap.id})`} />
-            <path d={path(phaseCum)} fill="none" stroke="#8b5cf6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={path(phaseCum)} fill="none" stroke="var(--tone-violet)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </>
         )}
         {taskCum[weeks - 1] > 0 && (
           <>
             <path d={area(taskCum)} fill={`url(#g-tasks-${roadmap.id})`} />
-            <path d={path(taskCum)} fill="none" stroke="#171717" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="" />
+            <path d={path(taskCum)} fill="none" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="" />
           </>
         )}
         {Array.from({ length: weeks }, (_, i) => i).map((i) =>
@@ -172,7 +172,7 @@ export function RoadmapAnalytics({ roadmap }: { roadmap: Roadmap }) {
   return (
     <div>
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-[10px] border border-neutral-200 bg-white p-5 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200 bg-white p-5 ">
           <p className="text-xs font-semibold uppercase tracking-wide text-neutral-400">Progress</p>
           <div className="mt-4 flex items-center gap-6">
             <Ring percent={overall} />
@@ -214,7 +214,7 @@ export function RoadmapAnalytics({ roadmap }: { roadmap: Roadmap }) {
           </div>
         </div>
 
-        <div className="rounded-[10px] border border-neutral-200 bg-white p-5 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200 bg-white p-5 ">
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-400">
             <TrendingUp className="h-3.5 w-3.5" /> Growth over time
           </p>
@@ -254,7 +254,7 @@ export function RoadmapAnalytics({ roadmap }: { roadmap: Roadmap }) {
 
 function Insight({ icon, label, value, tone = "normal" }: { icon: React.ReactNode; label: string; value: string; tone?: "normal" | "danger" }) {
   return (
-    <div className={cn("rounded-[10px] border p-4",
+    <div className={cn("rounded-[var(--radius-control)] border p-4",
       tone === "danger" ? "border-rose-200 bg-rose-50/60 " : "border-neutral-200 bg-white ")}>
       <div className="flex items-center gap-1.5 text-neutral-400">
         {icon}

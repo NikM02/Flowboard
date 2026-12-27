@@ -7,10 +7,10 @@ import { useTaskStore } from "@/store/use-task-store"
 import { Sparkline, RadialGauge } from "@/components/charts/chart-components"
 
 const statConfigs = [
-  { key: "total", icon: ListTodo, label: "Total", color: "#0066cc", gauge: ["#0066cc", "#2b8bf7"] },
-  { key: "active", icon: Circle, label: "Active", color: "#2b8bf7", gauge: ["#2b8bf7", "#5a9eff"] },
-  { key: "completed", icon: CheckCircle2, label: "Done", color: "#34c759", gauge: ["#34c759", "#45c86f"] },
-  { key: "progress", icon: TrendingUp, label: "Progress", color: "#0066cc", gauge: ["#0066cc", "#2b8bf7"] },
+  { key: "total", icon: ListTodo, label: "Total", color: "var(--link-accent)", gauge: ["var(--link-accent)", "var(--series-1)"] },
+  { key: "active", icon: Circle, label: "Active", color: "var(--series-1)", gauge: ["var(--series-1)", "var(--tone-sky)"] },
+  { key: "completed", icon: CheckCircle2, label: "Done", color: "var(--v2-green)", gauge: ["var(--v2-green)", "var(--v2-green)"] },
+  { key: "progress", icon: TrendingUp, label: "Progress", color: "var(--link-accent)", gauge: ["var(--link-accent)", "var(--series-1)"] },
 ]
 
 function AnimatedNumber({ value, suffix }: { value: number; suffix?: string }) {
@@ -71,7 +71,7 @@ export function StatsCards() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.07, duration: 0.3 }}
             whileHover={{ y: -3 }}
-            className="relative overflow-hidden rounded-[10px] border border-neutral-200 bg-white p-4 shadow-sm "
+            className="relative overflow-hidden rounded-[var(--radius-control)] border border-neutral-200 bg-white p-4 shadow-sm "
           >
             <div className="relative flex items-center justify-between">
               <div className="flex flex-col gap-1">
@@ -81,7 +81,7 @@ export function StatsCards() {
                   suffix={isProgress ? "%" : undefined}
                 />
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-[10px]" style={{ backgroundColor: `${config.color}1a` }}>
+              <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)]" style={{ backgroundColor: `${config.color}1a` }}>
                 <config.icon className="h-4 w-4" style={{ color: config.color }} />
               </div>
             </div>

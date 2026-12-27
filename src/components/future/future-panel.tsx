@@ -31,12 +31,12 @@ import { useFinanceStore } from "@/store/use-finance-store"
 import type { GrowthPeriod, GrowthCategory } from "@/types"
 
 const categoryConfig: Record<GrowthCategory, { label: string; icon: typeof Brain; color: string; hex: string; soft: string }> = {
-  tasks: { label: "Tasks", icon: CheckCircle2, color: "bg-blue-500", hex: "#2b8bf7", soft: "rgba(43,139,247,0.16)" },
-  habits: { label: "Habits", icon: Target, color: "bg-emerald-500", hex: "#34c759", soft: "rgba(52,199,89,0.16)" },
-  skills: { label: "Skills", icon: Sparkles, color: "bg-violet-500", hex: "#af52de", soft: "rgba(175,82,222,0.16)" },
-  dopamine: { label: "Wellness", icon: Brain, color: "bg-pink-500", hex: "#ff375f", soft: "rgba(255,55,95,0.16)" },
-  finance: { label: "Finance", icon: Wallet, color: "bg-amber-500", hex: "#ff9f0a", soft: "rgba(255,159,10,0.16)" },
-  investments: { label: "Investments", icon: TrendingUp, color: "bg-cyan-500", hex: "#06b6d4", soft: "rgba(6,182,212,0.16)" },
+  tasks: { label: "Tasks", icon: CheckCircle2, color: "bg-blue-500", hex: "var(--series-1)", soft: "color-mix(in oklab, var(--series-1) 16%, var(--surface))" },
+  habits: { label: "Habits", icon: Target, color: "bg-emerald-500", hex: "var(--v2-green)", soft: "color-mix(in oklab, var(--v2-green) 16%, var(--surface))" },
+  skills: { label: "Skills", icon: Sparkles, color: "bg-violet-500", hex: "var(--tone-violet)", soft: "color-mix(in oklab, var(--tone-violet) 16%, var(--surface))" },
+  dopamine: { label: "Wellness", icon: Brain, color: "bg-pink-500", hex: "var(--tone-orchid)", soft: "color-mix(in oklab, var(--tone-orchid) 16%, var(--surface))" },
+  finance: { label: "Finance", icon: Wallet, color: "bg-amber-500", hex: "var(--v2-amber)", soft: "color-mix(in oklab, var(--v2-amber) 16%, var(--surface))" },
+  investments: { label: "Investments", icon: TrendingUp, color: "bg-cyan-500", hex: "var(--tone-teal)", soft: "color-mix(in oklab, var(--tone-teal) 16%, var(--surface))" },
 }
 
 type PeriodMetrics = Record<GrowthCategory, { value: number; label: string }>
@@ -202,13 +202,13 @@ function SimulatorTab() {
     <div className="space-y-6">
       {/* Period selector + nav */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-[10px] bg-neutral-100 p-1 ">
+        <div className="flex gap-1 rounded-[var(--radius-control)] bg-neutral-100 p-1 ">
           {(["monthly", "quarterly", "yearly"] as const).map((p) => (
             <button
               key={p}
               onClick={() => { setPeriod(p); setSelectedDate(new Date()) }}
               className={cn(
-                "rounded-[10px] px-3 py-1.5 text-xs font-medium transition-all capitalize",
+                "rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-medium transition-all capitalize",
                 period === p
                   ? "bg-white text-neutral-900 shadow-sm "
                   : "text-neutral-500 hover:text-neutral-700"
@@ -217,9 +217,9 @@ function SimulatorTab() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={handlePrev} className="rounded-[10px] px-2 py-1 text-sm text-neutral-500 hover:bg-neutral-100">&larr;</button>
+          <button onClick={handlePrev} className="rounded-[var(--radius-control)] px-2 py-1 text-sm text-neutral-500 hover:bg-neutral-100">&larr;</button>
           <span className="min-w-[140px] text-center text-sm font-medium text-neutral-900 ">{currentLabel}</span>
-          <button onClick={handleNext} disabled={!canGoNext()} className="rounded-[10px] px-2 py-1 text-sm text-neutral-500 hover:bg-neutral-100 disabled:opacity-30">&rarr;</button>
+          <button onClick={handleNext} disabled={!canGoNext()} className="rounded-[var(--radius-control)] px-2 py-1 text-sm text-neutral-500 hover:bg-neutral-100 disabled:opacity-30">&rarr;</button>
         </div>
       </div>
 
@@ -228,7 +228,7 @@ function SimulatorTab() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         className={cn(
-          "relative overflow-hidden rounded-[10px] border p-6 text-center",
+          "relative overflow-hidden rounded-[var(--radius-control)] border p-6 text-center",
           overallGrowth > 0
             ? "border-green-200 bg-gradient-to-br from-green-50 to-emerald-50/50 "
             : overallGrowth < 0
@@ -252,7 +252,7 @@ function SimulatorTab() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="card-modern glass rounded-[10px] p-5"
+          className="card-modern glass rounded-[var(--radius-control)] p-5"
         >
           <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500 ">Growth Radar</h3>
           <p className="mt-0.5 text-[11px] text-neutral-400/70 ">Current vs Previous period</p>
@@ -262,7 +262,7 @@ function SimulatorTab() {
                 <defs>
                   <filter id="future-radar-glow" x="-40%" y="-40%" width="180%" height="180%">
                     <feGaussianBlur stdDeviation="3.5" result="blur" />
-                    <feFlood floodColor="#2b8bf7" floodOpacity="0.3" result="color" />
+                    <feFlood floodColor="var(--series-1)" floodOpacity="0.3" result="color" />
                     <feComposite in="color" in2="blur" operator="in" result="shadow" />
                     <feMerge>
                       <feMergeNode in="shadow" />
@@ -270,20 +270,20 @@ function SimulatorTab() {
                     </feMerge>
                   </filter>
                   <linearGradient id="futureRadarGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#2b8bf7" stopOpacity={0.55} />
-                    <stop offset="50%" stopColor="#af52de" stopOpacity={0.4} />
-                    <stop offset="100%" stopColor="#ff375f" stopOpacity={0.5} />
+                    <stop offset="0%" stopColor="var(--series-1)" stopOpacity={0.55} />
+                    <stop offset="50%" stopColor="var(--tone-violet)" stopOpacity={0.4} />
+                    <stop offset="100%" stopColor="var(--tone-orchid)" stopOpacity={0.5} />
                   </linearGradient>
                   <linearGradient id="futureRadarPrev" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#8e8e93" stopOpacity={0.25} />
-                    <stop offset="100%" stopColor="#aeaeb2" stopOpacity={0.15} />
+                    <stop offset="0%" stopColor="var(--text-muted)" stopOpacity={0.25} />
+                    <stop offset="100%" stopColor="var(--neutral-6)" stopOpacity={0.15} />
                   </linearGradient>
                 </defs>
-                <PolarGrid stroke="#e5e5e5" strokeOpacity={0.6} />
-                <PolarAngleAxis dataKey="category" tick={{ fontSize: 10, fill: "#6b6b6b", letterSpacing: "0.02em" }} />
+                <PolarGrid stroke="var(--border)" strokeOpacity={0.6} />
+                <PolarAngleAxis dataKey="category" tick={{ fontSize: 10, fill: "var(--neutral-8)", letterSpacing: "0.02em" }} />
                 <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar name="Previous" dataKey="previous" stroke="#a1a1aa" fill="url(#futureRadarPrev)" fillOpacity={0.35} strokeWidth={1.2} strokeDasharray="3 3" />
-                <Radar name="Current" dataKey="current" stroke="#2563eb" fill="url(#futureRadarGrad)" fillOpacity={0.7} strokeWidth={2.2} style={{ filter: "url(#future-radar-glow)" }} />
+                <Radar name="Previous" dataKey="previous" stroke="var(--text-muted)" fill="url(#futureRadarPrev)" fillOpacity={0.35} strokeWidth={1.2} strokeDasharray="3 3" />
+                <Radar name="Current" dataKey="current" stroke="var(--link-accent)" fill="url(#futureRadarGrad)" fillOpacity={0.7} strokeWidth={2.2} style={{ filter: "url(#future-radar-glow)" }} />
                 <Tooltip content={<ChartTooltip formatter={(v) => `${v}%`} />} />
               </RadarChart>
             </ResponsiveContainer>
@@ -295,7 +295,7 @@ function SimulatorTab() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="card-modern glass rounded-[10px] p-5"
+          className="card-modern glass rounded-[var(--radius-control)] p-5"
         >
           <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500 ">Category Comparison</h3>
           <p className="mt-0.5 text-[11px] text-neutral-400/70 ">Current period breakdown</p>
@@ -313,8 +313,8 @@ function SimulatorTab() {
                 <XAxis type="number" domain={[0, 100]} {...CHART_AXIS_STYLES} />
                 <YAxis type="category" dataKey="name" width={70} {...CHART_AXIS_STYLES} />
                 <Tooltip content={<ChartTooltip formatter={(v) => `${v}%`} />} cursor={CHART_CURSOR_STYLES} />
-                <Bar dataKey="previous" radius={[0, 10, 10, 0]} barSize={18} name="Previous" fill="rgba(142,142,147,0.28)" />
-                <Bar dataKey="current" radius={[0, 10, 10, 0]} barSize={18} name="Current" background={{ fill: "rgba(255,255,255,0.05)", radius: 10 }}>
+                <Bar dataKey="previous" radius={[0, 8, 8, 0]} barSize={18} name="Previous" fill="var(--neutral-4)" />
+                <Bar dataKey="current" radius={[0, 8, 8, 0]} barSize={18} name="Current" background={{ fill: "var(--surface-muted)", radius: 8 }}>
                   {barData.map((entry, i) => (
                     <Cell key={i} fill={`url(#futureBarGrad${i})`} style={{ filter: `drop-shadow(0 4px 10px ${entry.color}55)` }} />
                   ))}
@@ -347,11 +347,11 @@ function SimulatorTab() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 * i }}
-              className="rounded-[10px] border border-neutral-200/60 bg-white p-4 "
+              className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-4 "
             >
               <div className="flex items-center gap-2">
                 <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)]"
                   style={{ backgroundColor: cfg.soft, color: cfg.hex }}
                 >
                   <Icon className="h-4 w-4" />

@@ -37,11 +37,11 @@ export function Sidebar({
 
   const navLinkClass = (href: string) =>
     cn(
-      "group relative flex w-full items-center rounded-[10px] text-sm font-medium transition-colors duration-150",
+      "group relative flex w-full items-center rounded-[var(--radius-control)] text-sm font-medium transition-colors duration-[var(--duration-fast)]",
       isCollapsed ? "justify-center px-0 py-3" : "gap-3 px-3 py-2.5",
       (pathname === href || (href !== "/" && pathname.startsWith(href + "/")))
-        ? "bg-blue-50/80 font-medium text-blue-700 shadow-sm"
-        : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+        ? "bg-accent-subtle text-accent-strong"
+        : "text-secondary hover:bg-surface-muted hover:text-foreground"
     )
 
   const labelClass = cn("truncate", isCollapsed && "sr-only")
@@ -55,7 +55,7 @@ export function Sidebar({
           isCollapsed ? "justify-center px-0" : "gap-3 px-1"
         )}
       >
-        <Image src="/King.png" alt="King logo" width={28} height={28} className="rounded-[10px]" />
+        <Image src="/King.png" alt="King logo" width={28} height={28} className="rounded-[var(--radius-control)]" />
         <span
           className={cn(
             "text-base font-extrabold tracking-tight text-neutral-900 whitespace-nowrap transition-all",
@@ -96,7 +96,7 @@ export function Sidebar({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-neutral-950/50 backdrop-blur-[2px]"
+              className="fixed inset-0 z-40 bg-[var(--scrim)] backdrop-blur-[2px]"
               onClick={onClose}
             />
             <motion.aside
@@ -104,12 +104,12 @@ export function Sidebar({
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "calc(-100% - 0.75rem)", opacity: 0 }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed bottom-3 left-3 top-3 z-50 flex w-72 flex-col overflow-hidden rounded-[10px] border border-neutral-200 bg-white shadow-xl shadow-neutral-900/5"
+              className="fixed bottom-3 left-3 top-3 z-50 flex w-72 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface-raised shadow-[var(--shadow-floating)]"
             >
               <div className="flex h-full flex-col gap-1 overflow-y-auto p-4">
                 <button
                   onClick={onClose}
-                  className="absolute right-4 top-4 rounded-[10px] p-1.5 text-neutral-400 transition-colors hover:bg-neutral-50 hover:text-neutral-600"
+                  className="absolute right-4 top-4 rounded-[var(--radius-control)] p-1.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -127,17 +127,17 @@ export function Sidebar({
       initial={false}
       animate={{ width: isCollapsed ? 76 : 256 }}
       transition={{ type: "spring", damping: 25, stiffness: 200 }}
-      className="my-3 ml-3 hidden md:flex shrink-0 flex-col overflow-hidden rounded-[10px] border border-neutral-200 bg-white shadow-sm shadow-neutral-900/5"
+      className="my-3 ml-3 hidden md:flex shrink-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface shadow-[var(--shadow-resting)]"
     >
       <div className={cn("flex h-full flex-col gap-1 overflow-y-auto", isCollapsed ? "p-3" : "p-4")}>
         {content}
 
-        <div className="mt-auto space-y-0.5 border-t border-neutral-100 pt-2 ">
+        <div className="mt-auto space-y-0.5 border-t border-border pt-2 ">
           <button
             onClick={onToggleCollapse}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className={cn(
-              "flex w-full items-center rounded-[10px] text-sm font-medium text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-neutral-900",
+              "flex w-full items-center rounded-[var(--radius-control)] text-sm font-medium text-muted transition-colors hover:bg-surface-muted hover:text-foreground",
               isCollapsed ? "justify-center px-0 py-3" : "gap-3 px-3 py-2.5"
             )}
           >

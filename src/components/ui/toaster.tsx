@@ -13,9 +13,9 @@ const icons = {
 
 
 const colors = {
-  success: "border-emerald-200 bg-emerald-50 text-emerald-800 ",
-  error: "border-red-200 bg-red-50 text-red-800 ",
-  info: "border-blue-200 bg-blue-50 text-blue-800 ",
+  success: "text-[var(--v2-green)] ",
+  error: "text-[var(--v2-red)] ",
+  info: "text-[var(--link-accent)] ",
 }
 
 export function Toaster() {
@@ -33,9 +33,9 @@ export function Toaster() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 100, scale: 0.9 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className={`flex w-full items-start gap-3 rounded-[10px] border p-4 shadow-lg shadow-neutral-900/5 backdrop-blur-xl sm:w-80 ${colors[toast.type]}`}
+              className={`flex w-full items-start gap-3 rounded-[var(--radius-panel)] border border-border bg-surface-raised p-4 shadow-[var(--shadow-floating)] sm:w-80 ${colors[toast.type]}`}
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[10px] bg-white/60 ">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-surface-muted text-current ">
                 <Icon className="h-3.5 w-3.5" />
               </span>
               <div className="flex-1 min-w-0">
@@ -44,7 +44,7 @@ export function Toaster() {
                   <p className="mt-0.5 text-xs opacity-80 truncate">{toast.description}</p>
                 )}
               </div>
-              <button onClick={() => dismiss(toast.id)} className="shrink-0 rounded-[10px] p-0.5 opacity-60 hover:opacity-100">
+              <button onClick={() => dismiss(toast.id)} className="shrink-0 rounded-[var(--radius-control)] p-0.5 opacity-60 hover:opacity-100">
                 <X className="h-3.5 w-3.5" />
               </button>
             </motion.div>

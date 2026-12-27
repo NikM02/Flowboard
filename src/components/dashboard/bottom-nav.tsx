@@ -41,7 +41,7 @@ export function BottomNav() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-neutral-950/50 backdrop-blur-[2px] md:hidden"
+              className="fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[2px] md:hidden"
               onClick={() => setOpen(false)}
             />
             <motion.div
@@ -49,7 +49,7 @@ export function BottomNav() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{ type: "spring", damping: 25, stiffness: 350 }}
-              className="fixed bottom-[calc(env(safe-area-inset-bottom)+5rem)] left-4 right-4 z-50 rounded-[10px] border border-neutral-200 bg-white/95 backdrop-blur-xl p-3 shadow-2xl md:hidden"
+              className="fixed bottom-[calc(env(safe-area-inset-bottom)+5rem)] left-4 right-4 z-50 rounded-[var(--radius-panel)] border border-border bg-[color-mix(in_oklab,var(--surface-raised)_95%,transparent)] backdrop-blur-xl p-3 shadow-[var(--shadow-floating)] md:hidden"
             >
               <div className="grid grid-cols-3 gap-2">
                 {moreItems.map((item) => {
@@ -60,10 +60,10 @@ export function BottomNav() {
                       key={item.href}
                       onClick={() => navigate(item.href)}
                       className={cn(
-                        "flex flex-col items-center gap-1.5 rounded-[10px] px-2 py-3 transition-all",
+                        "flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] px-2 py-3 transition-all",
                         isActive
-                          ? "bg-blue-600 text-white shadow-none "
-                          : "bg-neutral-50 text-neutral-600 hover:bg-neutral-100 "
+                          ? "bg-accent text-accent-foreground "
+                          : "bg-surface-muted text-secondary hover:bg-[var(--neutral-3)] "
                       )}
                     >
                       <Icon className="h-5 w-5" />
@@ -77,7 +77,7 @@ export function BottomNav() {
         )}
       </AnimatePresence>
 
-      <nav className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] left-3 right-3 z-40 overflow-hidden rounded-[10px] border border-neutral-200 bg-white/90 shadow-lg shadow-neutral-900/5 backdrop-blur-xl md:hidden">
+      <nav className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] left-3 right-3 z-40 overflow-hidden rounded-[var(--radius-panel)] border border-border bg-[color-mix(in_oklab,var(--surface)_90%,transparent)] shadow-[var(--shadow-raised)] backdrop-blur-xl md:hidden">
         <div className="flex items-center justify-around px-1 py-1.5">
           {primaryItems.map((item) => {
             const Icon = item.icon
@@ -87,17 +87,17 @@ export function BottomNav() {
                 key={item.href}
                 onClick={() => router.push(item.href)}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 rounded-[10px] px-3 py-1.5 text-[10px] font-medium transition-all duration-200",
+                  "flex flex-col items-center gap-0.5 rounded-[var(--radius-control)] px-3 py-1.5 text-[10px] font-medium transition-all duration-200",
                   isActive
-                    ? "text-neutral-900 "
-                    : "text-neutral-400 hover:text-neutral-600 "
+                    ? "text-foreground "
+                    : "text-muted hover:text-secondary "
                 )}
               >
                 <Icon className={cn(
                   "h-5 w-5 transition-colors duration-200",
                   isActive
-                    ? "text-neutral-900 "
-                    : "text-neutral-400 "
+                    ? "text-foreground "
+                    : "text-muted "
                 )} />
                 <span>{item.label}</span>
               </button>
@@ -107,17 +107,17 @@ export function BottomNav() {
           <button
             onClick={() => setOpen(!open)}
             className={cn(
-              "flex flex-col items-center gap-0.5 rounded-[10px] px-3 py-1.5 text-[10px] font-medium transition-all duration-200",
+              "flex flex-col items-center gap-0.5 rounded-[var(--radius-control)] px-3 py-1.5 text-[10px] font-medium transition-all duration-200",
               open
-                ? "text-neutral-900 "
-                : "text-neutral-400 hover:text-neutral-600 "
+                ? "text-foreground "
+                : "text-muted hover:text-secondary "
             )}
           >
             <div className={cn(
               "flex h-10 w-10 items-center justify-center rounded-full transition-all",
               open
-                ? "bg-neutral-900 text-white "
-                : "bg-blue-600 text-white hover:bg-blue-500 "
+                ? "bg-foreground text-background "
+                : "bg-accent text-accent-foreground hover:opacity-90 "
             )}>
               {open ? <X className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
             </div>

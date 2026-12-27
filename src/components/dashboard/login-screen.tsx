@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Loader2 } from "lucide-react"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { createClient } from "@/lib/supabase/client"
+import { motionTokensV2 } from "@/lib/motion-tokens"
 
 const QUOTE = "Small steps, every single day."
 
@@ -52,14 +53,14 @@ export function LoginScreen({ onAuth }: { onAuth: () => void }) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: motionTokensV2.duration.considered, ease: [...motionTokensV2.ease.enter] }}
         className="flex w-full max-w-sm flex-col items-center text-center"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: "spring", damping: 14, stiffness: 160 }}
-          className="flex h-20 w-20 items-center justify-center rounded-full border border-neutral-200/80 bg-white shadow-lg shadow-neutral-900/5 "
+          className="flex h-20 w-20 items-center justify-center rounded-full border border-border bg-surface shadow-[var(--shadow-resting)] "
         >
           <Image src="/King.png" alt="King" width={44} height={44} className="rounded-full" />
         </motion.div>
@@ -68,7 +69,7 @@ export function LoginScreen({ onAuth }: { onAuth: () => void }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.25, duration: 0.6 }}
-          className="mt-8 max-w-xs text-xl font-semibold italic leading-relaxed text-neutral-700 "
+          className="mt-8 max-w-xs font-display text-xl font-medium italic leading-[1.4] tracking-[var(--tracking-display)] text-secondary "
         >
           “{QUOTE}”
         </motion.p>
@@ -82,7 +83,7 @@ export function LoginScreen({ onAuth }: { onAuth: () => void }) {
           <button
             onClick={handleGoogleLogin}
             disabled={loading || !ready}
-            className="group flex w-full items-center justify-center gap-3 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition-all hover:bg-blue-500 active:scale-[0.985] disabled:opacity-60"
+            className="group flex h-[var(--control-height-lg)] w-full items-center justify-center gap-3 rounded-[var(--radius-control)] bg-accent px-5 text-sm font-medium text-accent-foreground shadow-[var(--shadow-resting)] transition-all hover:opacity-90 active:scale-[var(--press-scale,.97)] disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="h-4.5 w-4.5 animate-spin text-white/80" />
@@ -102,7 +103,7 @@ export function LoginScreen({ onAuth }: { onAuth: () => void }) {
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 rounded-[10px] border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-600 "
+            className="mt-4 rounded-[var(--radius-control)] border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-600 "
           >
             {error}
           </motion.div>

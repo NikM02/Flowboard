@@ -9,25 +9,25 @@ import {
 import { useTaskStore } from "@/store/use-task-store"
 import { format, subDays } from "date-fns"
 
-const COLORS = ["#6366f1", "#8b5cf6", "#ec4899", "#f43f5e", "#f59e0b", "#10b981", "#06b6d4"]
+const COLORS = ["var(--series-2)", "var(--tone-violet)", "var(--tone-orchid)", "var(--v2-red)", "var(--v2-amber)", "var(--v2-green)", "var(--tone-teal)"]
 
 const PRIORITY_BAR_COLORS: Record<string, string> = {
-  Urgent: "#ef4444",
-  High: "#f97316",
-  Medium: "#f59e0b",
-  Low: "#3b82f6",
+  Urgent: "var(--v2-red)",
+  High: "var(--v2-amber)",
+  Medium: "var(--v2-amber)",
+  Low: "var(--series-1)",
 }
 
 const SERIES_COLORS: Record<string, string> = {
-  Completed: "#6366f1",
-  Created: "#10b981",
-  Tasks: "#6366f1",
+  Completed: "var(--series-2)",
+  Created: "var(--v2-green)",
+  Tasks: "var(--series-2)",
 }
 
 function ChartTooltip({ active, payload, label }: any) {
   if (!active || !payload?.length) return null
   return (
-    <div className="rounded-[10px] border border-neutral-200 bg-white px-3 py-2 text-xs shadow-lg shadow-neutral-200/40 ">
+    <div className="rounded-[var(--radius-control)] border border-neutral-200 bg-white px-3 py-2 text-xs shadow-lg shadow-neutral-200/40 ">
       {label && <p className="mb-1 font-semibold text-neutral-900 ">{label}</p>}
       {payload.map((entry: any, i: number) => (
         <p key={i} className="flex items-center gap-1.5 text-neutral-600 ">
@@ -70,7 +70,7 @@ export function TaskCompletionChart() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3 }}
-      className="rounded-[10px] border border-neutral-200/50 bg-white p-4 shadow-sm sm:p-5 "
+      className="rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-4 shadow-sm sm:p-5 "
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-bold tracking-tight text-neutral-900 ">Task Activity</h3>
@@ -81,10 +81,10 @@ export function TaskCompletionChart() {
       </div>
       <ResponsiveContainer width="100%" height={200}>
         <AreaChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f5f5f5" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--surface-muted)" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 10, fill: "#a3a3a3" }}
+            tick={{ fontSize: 10, fill: "var(--text-muted)" }}
             axisLine={false}
             tickLine={false}
             interval="preserveStartEnd"
@@ -92,7 +92,7 @@ export function TaskCompletionChart() {
             tickMargin={6}
           />
           <YAxis
-            tick={{ fontSize: 10, fill: "#a3a3a3" }}
+            tick={{ fontSize: 10, fill: "var(--text-muted)" }}
             axisLine={false}
             tickLine={false}
             allowDecimals={false}
@@ -101,9 +101,9 @@ export function TaskCompletionChart() {
           <Area
             type="monotone"
             dataKey="completed"
-            stroke="#6366f1"
+            stroke="var(--series-2)"
             strokeWidth={2.5}
-            fill="#6366f1"
+            fill="var(--series-2)"
             fillOpacity={0.12}
             name="Completed"
             activeDot={{ r: 4 }}
@@ -111,10 +111,10 @@ export function TaskCompletionChart() {
           <Area
             type="monotone"
             dataKey="created"
-            stroke="#10b981"
+            stroke="var(--v2-green)"
             strokeWidth={1.5}
             strokeDasharray="4 4"
-            fill="#10b981"
+            fill="var(--v2-green)"
             fillOpacity={0.1}
             name="Created"
             activeDot={{ r: 4 }}
@@ -148,7 +148,7 @@ export function CategoryPieChart() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4 }}
-      className="rounded-[10px] border border-neutral-200/50 bg-white p-4 shadow-sm sm:p-5 "
+      className="rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-4 shadow-sm sm:p-5 "
     >
       <h3 className="mb-4 text-sm font-bold tracking-tight text-neutral-900 ">Categories</h3>
       <div className="flex flex-col items-center gap-4 sm:flex-row">
@@ -230,7 +230,7 @@ export function PriorityBarChart() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5 }}
-      className="rounded-[10px] border border-neutral-200/50 bg-white p-4 shadow-sm sm:p-5 "
+      className="rounded-[var(--radius-control)] border border-neutral-200/50 bg-white p-4 shadow-sm sm:p-5 "
     >
       <h3 className="mb-1 text-sm font-bold tracking-tight text-neutral-900 ">Priority Distribution</h3>
       <p className="mb-3 text-[11px] font-medium text-neutral-400 ">Active backlog by urgency</p>
@@ -238,18 +238,18 @@ export function PriorityBarChart() {
         <BarChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
           <XAxis
             dataKey="name"
-            tick={{ fontSize: 10, fill: "#a3a3a3" }}
+            tick={{ fontSize: 10, fill: "var(--text-muted)" }}
             axisLine={false}
             tickLine={false}
             tickMargin={6}
           />
           <YAxis
-            tick={{ fontSize: 10, fill: "#a3a3a3" }}
+            tick={{ fontSize: 10, fill: "var(--text-muted)" }}
             axisLine={false}
             tickLine={false}
             allowDecimals={false}
           />
-          <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(0,0,0,0.04)" }} />
+          <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--accent-subtle)" }} />
           <Bar
             dataKey="count"
             name="Tasks"
@@ -257,7 +257,7 @@ export function PriorityBarChart() {
             maxBarSize={44}
           >
             {data.map((d) => (
-              <Cell key={d.name} fill={PRIORITY_BAR_COLORS[d.name] ?? "#6366f1"} />
+              <Cell key={d.name} fill={PRIORITY_BAR_COLORS[d.name] ?? "var(--series-2)"} />
             ))}
           </Bar>
         </BarChart>

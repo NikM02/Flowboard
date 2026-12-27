@@ -8,7 +8,7 @@ const Textarea = React.forwardRef<
   return (
     <textarea
       className={cn(
-        "flex min-h-[80px] w-full rounded-[10px] border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 shadow-none transition-colors placeholder:text-neutral-400 hover:border-neutral-300 focus-visible:outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 disabled:cursor-not-allowed disabled:opacity-50 ",
+        "flex min-h-[80px] w-full rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-surface px-3 py-2 text-[length:var(--text-field)] leading-[var(--leading-body)] text-foreground placeholder:text-muted transition-colors duration-[var(--duration-fast)] hover:border-[color-mix(in_oklab,var(--text-muted)_70%,var(--border-strong))] focus-visible:border-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-50 ",
         className
       )}
       ref={ref}

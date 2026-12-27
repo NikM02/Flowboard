@@ -59,7 +59,7 @@ function TasksPageContent() {
         {/* Toolbar */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* View tabs */}
-          <div className="flex w-full gap-1 overflow-x-auto rounded-[10px] border border-neutral-200 bg-neutral-100 p-1 lg:w-auto">
+          <div className="flex w-full gap-1 overflow-x-auto rounded-[var(--radius-control)] border border-neutral-200 bg-neutral-100 p-1 lg:w-auto">
             {([
               { key: "tasks" as const, label: "Tasks", icon: ListTodo },
               { key: "archive" as const, label: "Archive", icon: Archive },
@@ -68,7 +68,7 @@ function TasksPageContent() {
                 key={t.key}
                 onClick={() => handleViewChange(t.key)}
                 className={cn(
-                  "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 py-2 text-sm font-medium transition-all lg:flex-none",
+                  "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium transition-all lg:flex-none",
                   view === t.key
                     ? "bg-white text-neutral-900 shadow-sm "
                     : "text-neutral-500 hover:text-neutral-800 "
@@ -140,13 +140,13 @@ function TasksPageContent() {
                 <TaskCheckList />
 
                 {/* Analytics — colored charts, responsive on mobile */}
-                <div className="overflow-hidden rounded-[10px] border border-neutral-200 bg-white">
+                <div className="overflow-hidden rounded-[var(--radius-control)] border border-neutral-200 bg-white">
                   <button
                     onClick={() => setAnalyticsOpen((v) => !v)}
                     className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-blue-50">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-blue-50">
                         <BarChart3 className="h-4 w-4 text-blue-600" />
                       </span>
                       <span className="text-sm font-bold tracking-tight text-neutral-900">

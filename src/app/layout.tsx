@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Inter } from "next/font/google"
 import { ThemeChromeSync } from "@/components/theme/theme-chrome-sync"
 import "./globals.css"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+})
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 })
 
@@ -17,7 +22,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f5f5f7",
+  themeColor: "#fcfcfc",
 }
 
 export const metadata: Metadata = {
@@ -27,7 +32,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "King",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
   applicationName: "King",
   icons: {
@@ -40,6 +45,15 @@ export const metadata: Metadata = {
   },
 }
 
+const themeScript = `try {
+  var saved = localStorage.getItem("vault-color-theme-v1");
+  document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+  document.documentElement.dataset.accent = "blue";
+} catch (e) {
+  document.documentElement.dataset.theme = "light";
+  document.documentElement.dataset.accent = "blue";
+}`
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -48,18 +62,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      data-theme="light"
+      data-accent="blue"
+      className={`${geist.variable} ${inter.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="floating-action" content="yes" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{document.documentElement.classList.remove("dark")}catch(e){}`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <ThemeChromeSync />

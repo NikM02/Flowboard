@@ -58,13 +58,13 @@ function TodayRing({ pct }: { pct: number }) {
   return (
     <div className="relative h-14 w-14 shrink-0">
       <svg width={56} height={56} viewBox="0 0 56 56" className="-rotate-90">
-        <circle cx={28} cy={28} r={R} fill="none" stroke="#e5e5e5" strokeWidth={5} />
+        <circle cx={28} cy={28} r={R} fill="none" stroke="var(--border)" strokeWidth={5} />
         <circle
           cx={28}
           cy={28}
           r={R}
           fill="none"
-          stroke="#0066cc"
+          stroke="var(--link-accent)"
           strokeWidth={5}
           strokeLinecap="round"
           strokeDasharray={C}
@@ -82,7 +82,7 @@ function SlotCheck({ done, check }: { done: boolean; check: string }) {
   return (
     <span
       className={cn(
-        "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[10px] border-2 transition-all",
+        "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-control)] border-2 transition-all",
         done
           ? cn("border-transparent", check)
           : "border-neutral-200 bg-white group-hover:border-neutral-300 "
@@ -134,7 +134,7 @@ export function TodayPanel() {
   const todayCount = active.filter((t) => t.dueDate === todayKey).length
 
   return (
-    <section className="overflow-hidden rounded-[10px] border border-neutral-200 bg-white shadow-sm">
+    <section className="overflow-hidden rounded-[var(--radius-control)] border border-neutral-200 bg-white shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 border-b border-neutral-100 px-5 py-5 sm:px-6 sm:py-6">
         <div className="min-w-0">
@@ -182,7 +182,7 @@ export function TodayPanel() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
-              className="flex flex-col overflow-hidden rounded-[10px] border border-neutral-200 bg-white"
+              className="flex flex-col overflow-hidden rounded-[var(--radius-control)] border border-neutral-200 bg-white"
             >
               <div className="flex items-center justify-between gap-2 border-b border-neutral-100 px-4 py-3">
                 <span className={cn("flex items-center gap-2 text-xs font-bold uppercase tracking-wide", slot.accent)}>
@@ -199,7 +199,7 @@ export function TodayPanel() {
                   ? (
                     <button
                       onClick={() => openCreateModal(slot.priority)}
-                      className="flex h-full min-h-[64px] w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-neutral-200 px-3 py-3 text-sm font-medium text-neutral-400 transition-colors hover:border-neutral-300 hover:bg-neutral-50 "
+                      className="flex h-full min-h-[64px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] border border-dashed border-neutral-200 px-3 py-3 text-sm font-medium text-neutral-400 transition-colors hover:border-neutral-300 hover:bg-neutral-50 "
                     >
                       <Plus className="h-4 w-4 shrink-0 opacity-60" /> Nothing here yet
                     </button>
@@ -209,7 +209,7 @@ export function TodayPanel() {
                       const overdue = t.dueDate && t.dueDate < todayKey
                       const subsDone = t.subtasks.filter((s) => s.completed).length
                       return (
-                        <div key={t.id} className="group flex items-start gap-2.5 rounded-[10px] border border-transparent px-3 py-2.5 transition-colors hover:border-neutral-100 hover:bg-neutral-50">
+                        <div key={t.id} className="group flex items-start gap-2.5 rounded-[var(--radius-control)] border border-transparent px-3 py-2.5 transition-colors hover:border-neutral-100 hover:bg-neutral-50">
                           <button onClick={() => toggle(t)} aria-label={`Complete ${t.title}`}>
                             <SlotCheck done={t.completed} check={slot.check} />
                           </button>
@@ -235,7 +235,7 @@ export function TodayPanel() {
                               )}
                             </div>
                           </div>
-                          <span className={cn("mt-0.5 hidden rounded-[10px] px-2 py-0.5 text-xs font-semibold sm:inline-flex", slot.chip)}>
+                          <span className={cn("mt-0.5 hidden rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-semibold sm:inline-flex", slot.chip)}>
                             {slot.label}
                           </span>
                         </div>
@@ -251,7 +251,7 @@ export function TodayPanel() {
                   variant="outline"
                   size="sm"
                   onClick={() => openCreateModal(slot.priority)}
-                  className={cn("h-9 w-full gap-2 rounded-[10px] text-sm")}
+                  className={cn("h-9 w-full gap-2 rounded-[var(--radius-control)] text-sm")}
                 >
                   <Plus className="h-4 w-4" /> Add {slot.label.toLowerCase()}
                 </Button>

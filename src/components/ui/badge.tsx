@@ -3,20 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/shadcn-utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600/50 focus:ring-offset-2",
+  "inline-flex items-center rounded-[var(--radius-md)] border border-transparent px-2.5 py-0.5 font-sans text-xs font-medium leading-none tracking-[var(--tracking-body)] tabular-nums whitespace-nowrap transition-colors",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-neutral-900 text-neutral-50 ",
+          "bg-[color-mix(in_oklab,var(--text-secondary)_10%,var(--surface))] text-[color-mix(in_oklab,var(--text-secondary)_84%,var(--foreground))]",
         secondary:
-          "border-transparent bg-neutral-100 text-neutral-900 ",
+          "bg-surface-muted text-secondary border-border",
         destructive:
-          "border-transparent bg-red-500 text-neutral-50 ",
-        outline: "text-neutral-950 ",
-        low: "border-transparent bg-emerald-100 text-emerald-700 ",
-        medium: "border-transparent bg-amber-100 text-amber-700 ",
-        high: "border-transparent bg-rose-100 text-rose-700 ",
+          "bg-[color-mix(in_oklab,var(--danger)_10%,var(--surface))] text-[color-mix(in_oklab,var(--danger)_84%,var(--foreground))]",
+        outline: "bg-transparent text-secondary border-border",
+        low:
+          "bg-[color-mix(in_oklab,var(--v2-green)_10%,var(--surface))] text-[color-mix(in_oklab,var(--v2-green)_84%,var(--foreground))]",
+        medium:
+          "bg-[color-mix(in_oklab,var(--v2-amber)_10%,var(--surface))] text-[color-mix(in_oklab,var(--v2-amber)_84%,var(--foreground))]",
+        high:
+          "bg-[color-mix(in_oklab,var(--v2-red)_10%,var(--surface))] text-[color-mix(in_oklab,var(--v2-red)_84%,var(--foreground))]",
       },
     },
     defaultVariants: {

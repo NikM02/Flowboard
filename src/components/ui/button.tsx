@@ -6,28 +6,28 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/shadcn-utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-600/20 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border border-transparent text-sm font-medium leading-[var(--leading-body)] transition-[color,background-color,border-color,opacity,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] active:scale-[var(--press-scale,.97)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "rounded-[10px] bg-blue-600 text-white shadow-sm hover:bg-blue-700 focus-visible:ring-blue-600",
+          "bg-foreground text-background shadow-[var(--shadow-resting)] hover:opacity-90",
         destructive:
-          "rounded-[10px] bg-red-600 text-white shadow-sm hover:bg-red-700 focus-visible:ring-red-600",
+          "bg-surface text-danger border-border hover:border-danger hover:bg-surface-muted",
         outline:
-          "rounded-[10px] border border-neutral-200 bg-white text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:ring-neutral-400",
+          "bg-surface text-foreground border-border shadow-[var(--shadow-resting)] hover:bg-surface-muted hover:border-border-strong",
         secondary:
-          "rounded-[10px] bg-blue-50 text-blue-700 hover:bg-blue-100 focus-visible:ring-blue-600",
+          "bg-accent-subtle text-accent-strong hover:bg-accent-subtle/80",
         ghost:
-          "rounded-[10px] text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-neutral-400",
+          "text-secondary hover:bg-surface-muted hover:text-foreground",
         link:
-          "text-blue-600 underline-offset-4 hover:underline focus-visible:ring-blue-600 rounded-[10px] px-1",
+          "text-accent underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4",
-        sm: "h-8 px-3 text-xs",
-        lg: "h-11 px-6",
-        icon: "h-9 w-9",
+        default: "h-[var(--control-height-md)] px-4",
+        sm: "h-[var(--control-height-sm)] px-3 text-xs",
+        lg: "h-[var(--control-height-lg)] px-6",
+        icon: "h-[var(--control-height-md)] w-[var(--control-height-md)]",
       },
     },
     defaultVariants: {

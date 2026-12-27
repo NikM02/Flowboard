@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/shadcn-utils"
 
 const labelVariants = cva(
-  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-neutral-900"
+  "text-sm font-medium leading-[var(--leading-body)] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-foreground"
 )
 
 const Label = React.forwardRef<

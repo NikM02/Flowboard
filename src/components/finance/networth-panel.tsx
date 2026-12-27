@@ -23,7 +23,7 @@ type NetworthTab = "overview" | "money" | "investments" | "archive"
 type MoneyTab = "income" | "expenses" | "budget"
 type HoldingTab = "sips" | "stocks" | "funds"
 
-const COLORS = ["#0a84ff", "#34c759", "#bf5af2", "#ff9f0a", "#ff453a", "#30b0c7", "#5856d6", "#ffd60a"]
+const COLORS = ["var(--series-1)", "var(--v2-green)", "#bf5af2", "var(--v2-amber)", "var(--v2-red)", "var(--tone-teal)", "var(--tone-violet)", "var(--v2-amber)"]
 
 const tabs: { key: NetworthTab; label: string; icon: typeof Wallet }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -62,7 +62,7 @@ function SegTabs<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div className="flex w-full gap-1 overflow-x-auto rounded-[10px] border border-neutral-200 bg-neutral-100 p-1 sm:w-auto">
+    <div className="flex w-full gap-1 overflow-x-auto rounded-[var(--radius-control)] border border-neutral-200 bg-neutral-100 p-1 sm:w-auto">
       {items.map((t) => {
         const Icon = t.icon
         return (
@@ -70,7 +70,7 @@ function SegTabs<T extends string>({
             key={t.key}
             onClick={() => onChange(t.key)}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 py-2 text-xs font-medium transition-all sm:flex-none sm:text-sm",
+              "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] px-3 py-2 text-xs font-medium transition-all sm:flex-none sm:text-sm",
               value === t.key ? "bg-white text-neutral-900 shadow-sm" : "text-neutral-500 hover:text-neutral-800"
             )}
           >
@@ -110,10 +110,10 @@ function StatCard({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-[10px] border border-neutral-200/60 bg-white p-4"
+      className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-4"
     >
       <div className="flex items-center gap-2">
-        <div className={cn("flex h-8 w-8 items-center justify-center rounded-[10px]", tones[tone])}>
+        <div className={cn("flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)]", tones[tone])}>
           <Icon className="h-4 w-4" />
         </div>
         <span className="text-[11px] font-medium text-neutral-500">{label}</span>
@@ -149,7 +149,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
 
   const allocation = useMemo(() => {
     const items = [
-      { name: "Cash", value: Math.max(cash, 0), color: "#8e8e93" },
+      { name: "Cash", value: Math.max(cash, 0), color: "var(--text-muted)" },
       { name: "SIPs", value: sipCurrent, color: COLORS[0] },
       { name: "Stocks", value: stockCurrent, color: COLORS[1] },
       { name: "Mutual Funds", value: mfCurrent, color: COLORS[2] },
@@ -229,17 +229,17 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
 
   if (!hasAny) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-[10px] border-2 border-dashed border-neutral-200 py-20 text-center">
+      <div className="flex flex-col items-center justify-center rounded-[var(--radius-control)] border-2 border-dashed border-neutral-200 py-20 text-center">
         <Wallet className="mb-4 h-12 w-12 text-neutral-300" />
         <p className="text-base font-medium text-neutral-600">Your net worth starts here</p>
         <p className="mt-1.5 max-w-sm text-sm text-neutral-400">
           Add income and expenses under Money, then track SIPs, stocks and funds under Investments. Everything rolls up into this dashboard.
         </p>
         <div className="mt-5 flex gap-2">
-          <button onClick={() => onJump("money")} className="rounded-[10px] bg-neutral-900 px-4 py-2 text-sm font-medium text-white">
+          <button onClick={() => onJump("money")} className="rounded-[var(--radius-control)] bg-neutral-900 px-4 py-2 text-sm font-medium text-white">
             Add money records
           </button>
-          <button onClick={() => onJump("investments")} className="rounded-[10px] border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700">
+          <button onClick={() => onJump("investments")} className="rounded-[var(--radius-control)] border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700">
             Add investments
           </button>
         </div>
@@ -290,7 +290,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18 }}
-          className="rounded-[10px] border border-neutral-200/60 bg-white p-4"
+          className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-4"
         >
           <div className="flex items-baseline justify-between gap-3">
             <h3 className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Net worth composition</h3>
@@ -326,7 +326,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="rounded-[10px] border border-neutral-200/60 bg-white p-5"
+            className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5"
           >
             <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Monthly cash flow</h3>
             <p className="mt-0.5 text-[11px] text-neutral-400">Income vs expenses · last 6 months</p>
@@ -352,7 +352,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="rounded-[10px] border border-neutral-200/60 bg-white p-5"
+            className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5"
           >
             <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Allocation</h3>
             <p className="mt-0.5 text-[11px] text-neutral-400">Where your net worth sits</p>
@@ -385,7 +385,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="rounded-[10px] border border-neutral-200/60 bg-white p-5"
+            className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5"
           >
             <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Invested vs current</h3>
             <p className="mt-0.5 text-[11px] text-neutral-400">Portfolio comparison by class</p>
@@ -411,7 +411,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="rounded-[10px] border border-neutral-200/60 bg-white p-5"
+            className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5"
           >
             <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">Spending</h3>
             <p className="mt-0.5 text-[11px] text-neutral-400">By category · all time</p>
@@ -444,7 +444,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="rounded-[10px] border border-neutral-200/60 bg-white p-5"
+            className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5"
           >
             <div className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-green-600" />
@@ -452,8 +452,8 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             </div>
             <div className="mt-3 space-y-2">
               {performers.map((h) => (
-                <div key={h.name + h.type} className="flex items-center gap-3 rounded-[10px] bg-neutral-50 px-3 py-2">
-                  <span className={cn("flex h-7 w-7 items-center justify-center rounded-[10px] text-[10px] font-bold", h.pct >= 0 ? "bg-green-100 text-green-600" : "bg-red-100 text-red-500")}>
+                <div key={h.name + h.type} className="flex items-center gap-3 rounded-[var(--radius-control)] bg-neutral-50 px-3 py-2">
+                  <span className={cn("flex h-7 w-7 items-center justify-center rounded-[var(--radius-control)] text-[10px] font-bold", h.pct >= 0 ? "bg-green-100 text-green-600" : "bg-red-100 text-red-500")}>
                     {h.pct >= 0 ? "▲" : "▼"}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -474,7 +474,7 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
-          className="rounded-[10px] border border-neutral-200/60 bg-white p-5"
+          className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-5"
         >
           <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-500">At a glance</h3>
           <div className="mt-3 divide-y divide-neutral-100">
@@ -492,10 +492,10 @@ function OverviewTab({ onJump }: { onJump: (tab: NetworthTab) => void }) {
             ))}
           </div>
           <div className="mt-4 flex gap-2">
-            <button onClick={() => onJump("money")} className="flex-1 rounded-[10px] border border-neutral-200 bg-white px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50">
+            <button onClick={() => onJump("money")} className="flex-1 rounded-[var(--radius-control)] border border-neutral-200 bg-white px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50">
               Manage money
             </button>
-            <button onClick={() => onJump("investments")} className="flex-1 rounded-[10px] bg-neutral-900 px-3 py-2 text-xs font-medium text-white hover:bg-neutral-800">
+            <button onClick={() => onJump("investments")} className="flex-1 rounded-[var(--radius-control)] bg-neutral-900 px-3 py-2 text-xs font-medium text-white hover:bg-neutral-800">
               Manage investments
             </button>
           </div>
@@ -512,7 +512,7 @@ export function NetworthPanel() {
 
   return (
     <div>
-      <div className="mb-6 flex gap-1 overflow-x-auto rounded-[10px] bg-neutral-100 p-1">
+      <div className="mb-6 flex gap-1 overflow-x-auto rounded-[var(--radius-control)] bg-neutral-100 p-1">
         {tabs.map((t) => {
           const Icon = t.icon
           return (
@@ -520,7 +520,7 @@ export function NetworthPanel() {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={cn(
-                "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2.5 py-2 text-xs font-medium transition-all sm:px-3 sm:text-sm",
+                "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] px-2.5 py-2 text-xs font-medium transition-all sm:px-3 sm:text-sm",
                 tab === t.key ? "bg-white text-neutral-900 shadow-sm" : "text-neutral-500 hover:text-neutral-700"
               )}
             >

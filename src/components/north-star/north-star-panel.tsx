@@ -31,7 +31,7 @@ function InlineEditText({
     return (
       <div
         onClick={() => { setDraft(value); setEditing(true) }}
-        className="group/edit cursor-pointer rounded-[10px] px-3 py-2 transition-colors hover:bg-neutral-50 "
+        className="group/edit cursor-pointer rounded-[var(--radius-control)] px-3 py-2 transition-colors hover:bg-neutral-50 "
       >
         {value ? (
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-neutral-800 ">{value}</p>
@@ -78,10 +78,10 @@ function QuarterlyPlansCard() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.16 }}>
-      <div className="rounded-[10px] border border-neutral-200/60 bg-white p-6 sm:p-8 ">
+      <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-6 sm:p-8 ">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-neutral-100 shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-neutral-100 shadow-sm">
               <Flag className="h-4 w-4 text-neutral-600 " />
             </div>
             <div>
@@ -104,7 +104,7 @@ function QuarterlyPlansCard() {
           {([1, 2, 3, 4] as const).map((q) => {
             const plan = quarterlyPlans.find((p) => p.year === year && p.quarter === q)?.plan ?? ""
             return (
-              <div key={q} className="rounded-[10px] border border-neutral-200 bg-neutral-50/50 p-4 ">
+              <div key={q} className="rounded-[var(--radius-control)] border border-neutral-200 bg-neutral-50/50 p-4 ">
                 <h3 className="text-sm font-bold text-neutral-800 ">{QUARTER_LABELS[q - 1]}</h3>
                 <div className="mt-2">
                   <InlineEditText
@@ -147,10 +147,10 @@ function MonthlyPlanCard() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.24 }}>
-      <div className="rounded-[10px] border border-neutral-200/60 bg-white p-6 sm:p-8 ">
+      <div className="rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-6 sm:p-8 ">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-neutral-100 shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-neutral-100 shadow-sm">
               <Calendar className="h-4 w-4 text-neutral-600 " />
             </div>
             <div>
@@ -159,14 +159,14 @@ function MonthlyPlanCard() {
             </div>
           </div>
           {!isCurrentMonth && (
-            <Button variant="outline" size="sm" className="h-8 rounded-[10px] text-xs" onClick={goToday}>
+            <Button variant="outline" size="sm" className="h-8 rounded-[var(--radius-control)] text-xs" onClick={goToday}>
               This month
             </Button>
           )}
         </div>
 
         {/* Month slider/navigation */}
-        <div className="mt-6 flex items-center justify-between gap-2 rounded-[10px] border border-neutral-200 bg-neutral-50/50 px-2 py-2 ">
+        <div className="mt-6 flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-neutral-200 bg-neutral-50/50 px-2 py-2 ">
           <Button variant="ghost" size="sm" className="h-9 w-9 shrink-0 p-0" onClick={goPrev} aria-label="Previous month">
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -181,7 +181,7 @@ function MonthlyPlanCard() {
           </Button>
         </div>
 
-        <div className="mt-4 rounded-[10px] border border-neutral-200 p-4 ">
+        <div className="mt-4 rounded-[var(--radius-control)] border border-neutral-200 p-4 ">
           <InlineEditText
             value={plan}
             onSave={(v) => setMonthlyPlan(cursor.year, cursor.month, v)}
@@ -200,11 +200,11 @@ export function NorthStarPanel() {
     <div className="space-y-8">
       {/* Vision */}
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-        <div className="relative overflow-hidden rounded-[10px] border border-neutral-200/60 bg-white p-6 sm:p-8 ">
+        <div className="relative overflow-hidden rounded-[var(--radius-control)] border border-neutral-200/60 bg-white p-6 sm:p-8 ">
           <div className="pointer-events-none absolute inset-0 opacity-[0.035] " style={{ backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
           <div className="relative">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-neutral-100 shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-neutral-100 shadow-sm">
                 <Eye className="h-4 w-4 text-neutral-600 " />
               </div>
               <div>
@@ -225,9 +225,9 @@ export function NorthStarPanel() {
 
       {/* Mission */}
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.08 }}>
-        <div className="rounded-[10px] border border-neutral-200 bg-white p-6 sm:p-8 ">
+        <div className="rounded-[var(--radius-control)] border border-neutral-200 bg-white p-6 sm:p-8 ">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-neutral-100 shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-neutral-100 shadow-sm">
               <Target className="h-4 w-4 text-neutral-600 " />
             </div>
             <div>

@@ -1,303 +1,270 @@
 @import "tailwindcss";
+@import "../components/arc/foundation.css";
 
-
-
-/* Fonts stay `inline` so they resolve the Geist vars injected on <html>. */
+/* ── Arc design tokens → Tailwind utilities ──────────────────────────────
+   The foundation (from https://uiarc.dev/docs/installation) owns every
+   colour, type, radius, shadow and motion value. Mapping them into Tailwind
+   here keeps all existing utility classes on the Arc system in one place. */
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-geist, "Geist Variable"), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--text-muted);
+  --color-secondary: var(--text-secondary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-white: var(--surface);
+  --color-black: var(--foreground);
+
+  /* Neutral ramp (Arc neutral-0 … neutral-11) */
+  --color-neutral-0: var(--neutral-0);
+  --color-neutral-50: var(--neutral-1);
+  --color-neutral-100: var(--neutral-2);
+  --color-neutral-200: var(--neutral-3);
+  --color-neutral-300: var(--neutral-4);
+  --color-neutral-400: var(--app-ink-400);
+  --color-neutral-500: var(--app-ink-500);
+  --color-neutral-600: var(--app-ink-600);
+  --color-neutral-700: var(--app-ink-700);
+  --color-neutral-800: var(--app-ink-800);
+  --color-neutral-900: var(--neutral-11);
+  --color-neutral-950: var(--neutral-11);
+  --color-gray-50: var(--neutral-1);
+  --color-gray-100: var(--neutral-2);
+  --color-gray-200: var(--neutral-3);
+  --color-gray-300: var(--neutral-4);
+  --color-gray-400: var(--app-ink-400);
+  --color-gray-500: var(--app-ink-500);
+  --color-gray-600: var(--app-ink-600);
+  --color-gray-700: var(--app-ink-700);
+  --color-gray-800: var(--app-ink-800);
+  --color-gray-900: var(--neutral-11);
+
+  /* Semantic + categorical colours derived from Arc's tone family */
+  --color-blue-50: color-mix(in oklab, var(--link-accent) 8%, var(--surface));
+  --color-blue-100: color-mix(in oklab, var(--link-accent) 14%, var(--surface));
+  --color-blue-200: color-mix(in oklab, var(--link-accent) 24%, var(--surface));
+  --color-blue-300: color-mix(in oklab, var(--link-accent) 42%, var(--surface));
+  --color-blue-400: color-mix(in oklab, var(--link-accent) 72%, var(--surface));
+  --color-blue-500: var(--link-accent);
+  --color-blue-600: var(--accent);
+  --color-blue-700: var(--accent-strong);
+  --color-blue-800: color-mix(in oklab, var(--accent-strong) 85%, var(--foreground));
+  --color-blue-900: color-mix(in oklab, var(--accent-strong) 68%, var(--foreground));
+  --color-blue-950: color-mix(in oklab, var(--accent-strong) 50%, var(--foreground));
+
+  --color-indigo-50: color-mix(in oklab, var(--tone-violet) 8%, var(--surface));
+  --color-indigo-100: color-mix(in oklab, var(--tone-violet) 14%, var(--surface));
+  --color-indigo-200: color-mix(in oklab, var(--tone-violet) 24%, var(--surface));
+  --color-indigo-300: color-mix(in oklab, var(--tone-violet) 42%, var(--surface));
+  --color-indigo-400: color-mix(in oklab, var(--tone-violet) 72%, var(--surface));
+  --color-indigo-500: var(--tone-violet);
+  --color-indigo-600: color-mix(in oklab, var(--tone-violet) 88%, var(--foreground));
+  --color-indigo-700: color-mix(in oklab, var(--tone-violet) 72%, var(--foreground));
+
+  --color-violet-50: color-mix(in oklab, var(--tone-violet) 8%, var(--surface));
+  --color-violet-100: color-mix(in oklab, var(--tone-violet) 14%, var(--surface));
+  --color-violet-200: color-mix(in oklab, var(--tone-violet) 24%, var(--surface));
+  --color-violet-400: color-mix(in oklab, var(--tone-violet) 72%, var(--surface));
+  --color-violet-500: var(--tone-violet);
+  --color-violet-600: color-mix(in oklab, var(--tone-violet) 88%, var(--foreground));
+  --color-violet-700: color-mix(in oklab, var(--tone-violet) 72%, var(--foreground));
+  --color-purple-50: var(--color-violet-50);
+  --color-purple-100: var(--color-violet-100);
+  --color-purple-500: var(--tone-violet);
+  --color-purple-600: var(--color-violet-600);
+  --color-fuchsia-50: color-mix(in oklab, var(--tone-orchid) 8%, var(--surface));
+  --color-fuchsia-100: color-mix(in oklab, var(--tone-orchid) 14%, var(--surface));
+  --color-fuchsia-500: var(--tone-orchid);
+  --color-fuchsia-600: color-mix(in oklab, var(--tone-orchid) 88%, var(--foreground));
+
+  --color-green-50: color-mix(in oklab, var(--v2-green) 8%, var(--surface));
+  --color-green-100: color-mix(in oklab, var(--v2-green) 14%, var(--surface));
+  --color-green-200: color-mix(in oklab, var(--v2-green) 24%, var(--surface));
+  --color-green-400: color-mix(in oklab, var(--v2-green) 72%, var(--surface));
+  --color-green-500: var(--v2-green);
+  --color-green-600: color-mix(in oklab, var(--v2-green) 88%, var(--foreground));
+  --color-green-700: color-mix(in oklab, var(--v2-green) 72%, var(--foreground));
+  --color-emerald-50: var(--color-green-50);
+  --color-emerald-100: var(--color-green-100);
+  --color-emerald-200: var(--color-green-200);
+  --color-emerald-500: var(--v2-green);
+  --color-emerald-600: var(--color-green-600);
+  --color-emerald-700: var(--color-green-700);
+  --color-emerald-800: color-mix(in oklab, var(--v2-green) 58%, var(--foreground));
+
+  --color-red-50: color-mix(in oklab, var(--v2-red) 8%, var(--surface));
+  --color-red-100: color-mix(in oklab, var(--v2-red) 14%, var(--surface));
+  --color-red-200: color-mix(in oklab, var(--v2-red) 24%, var(--surface));
+  --color-red-400: color-mix(in oklab, var(--v2-red) 72%, var(--surface));
+  --color-red-500: var(--v2-red);
+  --color-red-600: color-mix(in oklab, var(--v2-red) 88%, var(--foreground));
+  --color-red-700: color-mix(in oklab, var(--v2-red) 72%, var(--foreground));
+  --color-rose-50: color-mix(in oklab, var(--tone-rose) 8%, var(--surface));
+  --color-rose-100: color-mix(in oklab, var(--tone-rose) 14%, var(--surface));
+  --color-rose-500: var(--tone-rose);
+  --color-rose-600: color-mix(in oklab, var(--tone-rose) 88%, var(--foreground));
+  --color-rose-700: color-mix(in oklab, var(--tone-rose) 72%, var(--foreground));
+  --color-pink-50: var(--color-rose-50);
+  --color-pink-100: var(--color-rose-100);
+  --color-pink-500: var(--tone-orchid);
+  --color-pink-600: color-mix(in oklab, var(--tone-orchid) 88%, var(--foreground));
+
+  --color-amber-50: color-mix(in oklab, var(--v2-amber) 8%, var(--surface));
+  --color-amber-100: color-mix(in oklab, var(--v2-amber) 14%, var(--surface));
+  --color-amber-200: color-mix(in oklab, var(--v2-amber) 24%, var(--surface));
+  --color-amber-400: color-mix(in oklab, var(--v2-amber) 72%, var(--surface));
+  --color-amber-500: var(--v2-amber);
+  --color-amber-600: color-mix(in oklab, var(--v2-amber) 88%, var(--foreground));
+  --color-amber-700: color-mix(in oklab, var(--v2-amber) 72%, var(--foreground));
+  --color-orange-50: var(--color-amber-50);
+  --color-orange-100: var(--color-amber-100);
+  --color-orange-500: var(--v2-amber);
+  --color-yellow-50: var(--color-amber-50);
+  --color-yellow-100: var(--color-amber-100);
+  --color-yellow-500: var(--v2-amber);
+
+  --color-teal-50: color-mix(in oklab, var(--tone-teal) 8%, var(--surface));
+  --color-teal-100: color-mix(in oklab, var(--tone-teal) 14%, var(--surface));
+  --color-teal-300: color-mix(in oklab, var(--tone-teal) 42%, var(--surface));
+  --color-teal-500: var(--tone-teal);
+  --color-teal-600: color-mix(in oklab, var(--tone-teal) 88%, var(--foreground));
+  --color-cyan-50: color-mix(in oklab, var(--tone-sky) 8%, var(--surface));
+  --color-cyan-100: color-mix(in oklab, var(--tone-sky) 14%, var(--surface));
+  --color-cyan-400: color-mix(in oklab, var(--tone-sky) 72%, var(--surface));
+  --color-cyan-500: var(--tone-sky);
+  --color-sky-50: var(--color-cyan-50);
+  --color-sky-100: var(--color-cyan-100);
+  --color-sky-400: var(--color-cyan-400);
+  --color-sky-500: var(--tone-sky);
+  --color-lime-50: color-mix(in oklab, var(--v2-green) 8%, var(--surface));
+  --color-lime-500: var(--v2-green);
+
+  /* Arc radii: controls, nested panels, large surfaces */
+  --radius-sm: max(6px, calc(var(--radius-control) - 6px));
+  --radius-md: max(8px, calc(var(--radius-control) - 4px));
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-panel);
+  --radius-2xl: var(--radius-surface);
+  --radius-3xl: var(--radius-surface);
 }
 
-
-@theme {
-  --color-background: #f5f5f7;
-  --color-foreground: #1d1d1f;
-
-  /* ── Apple ink / parchment neutral ramp ────────────── */
-  --color-neutral-50: #f5f5f7;
-  --color-neutral-100: #e8e8ed;
-  --color-neutral-200: #d9d9de;
-  --color-neutral-300: #c7c7cc;
-  --color-neutral-400: #aeaeb2;
-  --color-neutral-500: #8e8e93;
-  --color-neutral-600: #6e6e73;
-  --color-neutral-700: #48484a;
-  --color-neutral-800: #333336;
-  --color-neutral-900: #1d1d1f;
-  --color-neutral-950: #000000;
-
-  /* ── Action Blue (indigo + blue → single accent) ──── */
-  --color-indigo-50: #f0f7ff;
-  --color-indigo-100: #dbeaff;
-  --color-indigo-200: #b9d6ff;
-  --color-indigo-300: #8cbaff;
-  --color-indigo-400: #5a9eff;
-  --color-indigo-500: #2b8bf7;
-  --color-indigo-600: #0066cc;
-  --color-indigo-700: #0b57b0;
-  --color-indigo-800: #0b3e8a;
-  --color-indigo-900: #0a2e66;
-  --color-indigo-950: #061d40;
-
-  --color-blue-50: #f0f7ff;
-  --color-blue-100: #dbeaff;
-  --color-blue-200: #b9d6ff;
-  --color-blue-300: #8cbaff;
-  --color-blue-400: #5a9eff;
-  --color-blue-500: #2b8bf7;
-  --color-blue-600: #0066cc;
-  --color-blue-700: #0b57b0;
-  --color-blue-800: #0b3e8a;
-  --color-blue-900: #0a2e66;
-  --color-blue-950: #061d40;
-
-  /* ── Apple green (green + emerald + lime) ──────────── */
-  --color-green-50: #eefbf0;
-  --color-green-100: #d8f5dd;
-  --color-green-200: #b0ecc0;
-  --color-green-300: #7fdc9b;
-  --color-green-400: #45c86f;
-  --color-green-500: #34c759;
-  --color-green-600: #28a745;
-  --color-green-700: #1f8a37;
-  --color-green-800: #1a6f2d;
-  --color-green-900: #145022;
-  --color-green-950: #0a3315;
-
-  --color-emerald-50: #eefbf0;
-  --color-emerald-100: #d8f5dd;
-  --color-emerald-200: #b0ecc0;
-  --color-emerald-300: #7fdc9b;
-  --color-emerald-400: #45c86f;
-  --color-emerald-500: #34c759;
-  --color-emerald-600: #28a745;
-  --color-emerald-700: #1f8a37;
-  --color-emerald-800: #1a6f2d;
-  --color-emerald-900: #145022;
-  --color-emerald-950: #0a3315;
-
-  --color-lime-50: #f2fbe4;
-  --color-lime-100: #e2f7c6;
-  --color-lime-200: #c5ee8f;
-  --color-lime-300: #a3e15b;
-  --color-lime-400: #86cf3b;
-  --color-lime-500: #73c241;
-  --color-lime-600: #5aa82e;
-  --color-lime-700: #467f26;
-  --color-lime-800: #3a6622;
-  --color-lime-900: #2b4a1c;
-  --color-lime-950: #182b10;
-
-  /* ── Apple red (red + rose + pink) ────────────────── */
-  --color-red-50: #fff4f3;
-  --color-red-100: #ffe3e1;
-  --color-red-200: #ffc8c4;
-  --color-red-300: #ff9f98;
-  --color-red-400: #ff6b66;
-  --color-red-500: #ff3b30;
-  --color-red-600: #e5342a;
-  --color-red-700: #c22a21;
-  --color-red-800: #9c231d;
-  --color-red-900: #7a1d18;
-  --color-red-950: #4a110e;
-
-  --color-rose-50: #fff4f6;
-  --color-rose-100: #ffe3e8;
-  --color-rose-200: #ffc7d3;
-  --color-rose-300: #ffa0b8;
-  --color-rose-400: #ff6b90;
-  --color-rose-500: #ff375f;
-  --color-rose-600: #e01e46;
-  --color-rose-700: #bd1739;
-  --color-rose-800: #99152f;
-  --color-rose-900: #7a1226;
-  --color-rose-950: #4a0916;
-
-  --color-pink-50: #fff4f6;
-  --color-pink-100: #ffe3e8;
-  --color-pink-200: #ffc7d3;
-  --color-pink-300: #ffa0b8;
-  --color-pink-400: #ff6b90;
-  --color-pink-500: #ff375f;
-  --color-pink-600: #e01e46;
-  --color-pink-700: #bd1739;
-  --color-pink-800: #99152f;
-  --color-pink-900: #7a1226;
-  --color-pink-950: #4a0916;
-
-  /* ── Apple orange / amber (amber + orange + yellow) ── */
-  --color-amber-50: #fff9ed;
-  --color-amber-100: #fff0d1;
-  --color-amber-200: #ffdfa3;
-  --color-amber-300: #ffc866;
-  --color-amber-400: #ffb224;
-  --color-amber-500: #ff9f0a;
-  --color-amber-600: #e58a08;
-  --color-amber-700: #bd6f06;
-  --color-amber-800: #995904;
-  --color-amber-900: #7a4704;
-  --color-amber-950: #4a2a02;
-
-  --color-orange-50: #fff9ed;
-  --color-orange-100: #fff0d1;
-  --color-orange-200: #ffdfa3;
-  --color-orange-300: #ffc866;
-  --color-orange-400: #ffb224;
-  --color-orange-500: #ff9f0a;
-  --color-orange-600: #e58a08;
-  --color-orange-700: #bd6f06;
-  --color-orange-800: #995904;
-  --color-orange-900: #7a4704;
-  --color-orange-950: #4a2a02;
-
-  --color-yellow-50: #fff9ed;
-  --color-yellow-100: #fff0d1;
-  --color-yellow-200: #ffdfa3;
-  --color-yellow-300: #ffc866;
-  --color-yellow-400: #ffb224;
-  --color-yellow-500: #ff9f0a;
-  --color-yellow-600: #e58a08;
-  --color-yellow-700: #bd6f06;
-  --color-yellow-800: #995904;
-  --color-yellow-900: #7a4704;
-  --color-yellow-950: #4a2a02;
-
-  /* ── Apple purple (violet + purple + fuchsia) ──────── */
-  --color-violet-50: #fbf4ff;
-  --color-violet-100: #f2e3fb;
-  --color-violet-200: #e4c7f7;
-  --color-violet-300: #d0a3f0;
-  --color-violet-400: #b97ce4;
-  --color-violet-500: #af52de;
-  --color-violet-600: #9640c6;
-  --color-violet-700: #7c31a8;
-  --color-violet-800: #632a86;
-  --color-violet-900: #4e2270;
-  --color-violet-950: #311749;
-
-  --color-purple-50: #fbf4ff;
-  --color-purple-100: #f2e3fb;
-  --color-purple-200: #e4c7f7;
-  --color-purple-300: #d0a3f0;
-  --color-purple-400: #b97ce4;
-  --color-purple-500: #af52de;
-  --color-purple-600: #9640c6;
-  --color-purple-700: #7c31a8;
-  --color-purple-800: #632a86;
-  --color-purple-900: #4e2270;
-  --color-purple-950: #311749;
-
-  --color-fuchsia-50: #fbf4ff;
-  --color-fuchsia-100: #f2e3fb;
-  --color-fuchsia-200: #e4c7f7;
-  --color-fuchsia-300: #d0a3f0;
-  --color-fuchsia-400: #b97ce4;
-  --color-fuchsia-500: #af52de;
-  --color-fuchsia-600: #9640c6;
-  --color-fuchsia-700: #7c31a8;
-  --color-fuchsia-800: #632a86;
-  --color-fuchsia-900: #4e2270;
-  --color-fuchsia-950: #311749;
-
-  /* ── Apple sky / teal (cyan + sky + teal) ──────────── */
-  --color-cyan-50: #f0fafd;
-  --color-cyan-100: #d6f3fb;
-  --color-cyan-200: #a8e8f7;
-  --color-cyan-300: #6fd8f0;
-  --color-cyan-400: #39c3e4;
-  --color-cyan-500: #17a8d6;
-  --color-cyan-600: #1290ba;
-  --color-cyan-700: #0f7596;
-  --color-cyan-800: #0e5e79;
-  --color-cyan-900: #0d4f66;
-  --color-cyan-950: #072e3d;
-
-  --color-sky-50: #f0f6ff;
-  --color-sky-100: #dcecff;
-  --color-sky-200: #b8d9ff;
-  --color-sky-300: #8cc4ff;
-  --color-sky-400: #5aaaff;
-  --color-sky-500: #4aa8ff;
-  --color-sky-600: #2188e8;
-  --color-sky-700: #186ec0;
-  --color-sky-800: #165a9c;
-  --color-sky-900: #144a80;
-  --color-sky-950: #0b2b4d;
-
-  --color-teal-50: #eefbf8;
-  --color-teal-100: #d4f5ee;
-  --color-teal-200: #a8ebe0;
-  --color-teal-300: #6fdccb;
-  --color-teal-400: #40cbb6;
-  --color-teal-500: #3fd0c9;
-  --color-teal-600: #2fb8b2;
-  --color-teal-700: #278f8a;
-  --color-teal-800: #22726e;
-  --color-teal-900: #1d5f5c;
-  --color-teal-950: #0e3a38;
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
 }
 
-/* ── Dark ──────────────────────────────────────────────── */
-/* Obsidian-black system theme: pure #000 canvas with
-   near-black layered surfaces and soft hairline borders.
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
 
+/* Keep the inherited neutral ink ramp legible in both themes:
+   light deepens toward the foreground, dark lifts toward it. */
+:root {
+  --app-ink-400: var(--neutral-6);
+  --app-ink-500: var(--neutral-7);
+  --app-ink-600: var(--neutral-8);
+  --app-ink-700: var(--neutral-9);
+  --app-ink-800: var(--neutral-10);
+}
+:root[data-theme="dark"] {
+  --app-ink-400: var(--text-muted);
+  --app-ink-500: var(--text-secondary);
+  --app-ink-600: color-mix(in oklab, var(--text-secondary) 85%, var(--foreground));
+  --app-ink-700: var(--foreground);
+  --app-ink-800: var(--foreground);
+}
 
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
 
-/* ══════════════════════════════════════════════════════
-   APPLE DESIGN LANGUAGE
-   ══════════════════════════════════════════════════════ */
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+  }
 
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+}
+
+/* ── App surfaces (Arc surface + resting / raised shadows) ───────────── */
 @layer utilities {
   .glass {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-resting);
   }
 
-    .card-modern {
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.03),
-      0 4px 12px rgba(0, 0, 0, 0.03);
+  .card-modern {
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-resting);
   }
-
-  
 
   .card-hover {
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    transition:
+      transform var(--duration-considered) var(--ease-enter),
+      box-shadow var(--duration-considered) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .card-hover:hover {
       transform: translateY(-2px);
-      border-color: rgba(0, 0, 0, 0.16);
-      box-shadow:
-        0 4px 8px rgba(0, 0, 0, 0.04),
-        0 12px 28px rgba(0, 0, 0, 0.08);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-raised);
     }
-
-    
   }
 
   @media (hover: none), (pointer: coarse) {
     .card-hover:active {
-      transform: scale(0.985);
+      transform: scale(var(--press-scale, .97));
     }
   }
 
   .text-gradient {
-    background: #1d1d1f;
-    -webkit-background-clip: unset;
-    background-clip: unset;
-    color: #1d1d1f;
+    color: var(--foreground);
   }
-
-  
 
   .glow-blob {
     position: absolute;
-    border-radius: 9999px;
+    border-radius: var(--radius-pill);
     filter: blur(48px);
     pointer-events: none;
   }
@@ -312,11 +279,19 @@
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .18), transparent);
     animation: shimmer 2.6s infinite;
   }
 
-  
+  .press {
+    transition:
+      transform var(--duration-fast) var(--ease-standard),
+      filter var(--duration-fast) var(--ease-standard);
+  }
+
+  .press:active {
+    transform: scale(var(--press-scale, .97));
+  }
 }
 
 @keyframes shimmer {
@@ -338,96 +313,47 @@
   to { stroke-dashoffset: 0; }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @layer utilities {
   .animate-float { animation: float 5s ease-in-out infinite; }
   .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
   .animate-draw-line { animation: draw-line 1.6s ease-out forwards; }
-
-  *:focus-visible {
-    outline: 2px solid #0071e3;
-    outline-offset: 2px;
-    border-radius: 10px;
+  .animate-fade-in { animation: fadeIn 0.4s var(--ease-enter); }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-
-  
-
-  ::selection {
-    background: rgba(0, 102, 204, 0.14);
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
-
-  
-
-  .press {
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-
-  .press:hover { filter: brightness(1.02); }
-  .press:active { transform: scale(0.96); }
 }
 
-/* ── Scrollbar ──────────────────────────────────────── */
+/* ── Scrollbars ───────────────────────────────────────────────────────── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d9d9de transparent;
+  scrollbar-color: var(--neutral-5) transparent;
 }
 
-/* ── Ultra-subtle borders ───────────────────────────── */
-@layer utilities {
-  .border,
-  .border-t,
-  .border-r,
-  .border-b,
-  .border-l,
-  .border-x,
-  .border-y {
-    border-color: rgba(0, 0, 0, 0.04) !important;
-  }
-  .border-neutral-100,
-  .border-neutral-200,
-  .border-neutral-300,
-  .border-gray-100,
-  .border-gray-200,
-  .border-gray-300,
-  .border-border {
-    border-color: rgba(0, 0, 0, 0.04) !important;
-  }
-  .shadow-sm,
-  .shadow,
-  .shadow-md {
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.01), 0 1px 1px -1px rgba(0, 0, 0, 0.005) !important;
-  }
-  .shadow-lg {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.01), 0 4px 6px -4px rgba(0, 0, 0, 0.005) !important;
-  }
+.kanban-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral-5) transparent;
 }
-
-
-
-/* ── Body ───────────────────────────────────────────── */
-html {
-  color-scheme: light;
-  -webkit-text-size-adjust: 100%;
-  overscroll-behavior-y: none;
+.kanban-scroll::-webkit-scrollbar {
+  height: 8px;
 }
-
-@layer base {
-  *,
-  *::before,
-  *::after {
-    border-color: rgba(0, 0, 0, 0.04);
-  }
+.kanban-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
-
-
-
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: transparent;
-  min-height: 100vh;
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: var(--neutral-5);
+  border-radius: var(--radius-pill);
+}
+.kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-6);
 }
 
 /* Notch / Home-indicator safe areas for the standalone mobile experience */
@@ -438,30 +364,15 @@ body {
   --sar: env(safe-area-inset-right, 0px);
 }
 
-.pb-safe {
-  padding-bottom: max(var(--sab), 0.5rem);
-}
-
-.pt-safe {
-  padding-top: max(var(--sat), 0.5rem);
-}
-
-.pl-safe {
-  padding-left: max(var(--sal), 0.5rem);
-}
-
-.pr-safe {
-  padding-right: max(var(--sar), 0.5rem);
-}
-
+.pb-safe { padding-bottom: max(var(--sab), 0.5rem); }
+.pt-safe { padding-top: max(var(--sat), 0.5rem); }
+.pl-safe { padding-left: max(var(--sal), 0.5rem); }
+.pr-safe { padding-right: max(var(--sar), 0.5rem); }
 .px-safe {
   padding-left: max(var(--sal), 0.75rem);
   padding-right: max(var(--sar), 0.75rem);
 }
-
-.h-bottom-safe {
-  height: var(--sab);
-}
+.h-bottom-safe { height: var(--sab); }
 
 @media (display-mode: standalone) {
   body {
@@ -472,70 +383,9 @@ body {
   }
 }
 
-/* ── Buttons ─────────────────────────────────────────── */
-button, [role="button"], a.inline-flex {
-  border-radius: 10px;
-}
-
-/* ── Global rounded corners ─────────────────────────── */
-@layer base {
-  .rounded,
-  .rounded-sm,
-  .rounded-md,
-  .rounded-lg,
-  .rounded-xl,
-  .rounded-2xl,
-  .rounded-3xl {
-    border-radius: 10px !important;
-  }
-  input,
-  textarea,
-  select,
-  .card,
-  [class*="card-"],
-  [class*="rounded-["] {
-    border-radius: 10px !important;
-  }
-}
-
-/* ── Animations ─────────────────────────────────────── */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.4s ease-out;
-  }
-  .scrollbar-none {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.kanban-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(163, 163, 163, 0.5) transparent;
-}
-.kanban-scroll::-webkit-scrollbar {
-  height: 8px;
-}
-.kanban-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.kanban-scroll::-webkit-scrollbar-thumb {
-  background: rgba(163, 163, 163, 0.45);
-  border-radius: 9999px;
-}
-.kanban-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(115, 115, 115, 0.6);
-}
+/* ── Icon stroke defaults (Arc: crisp 1.6px hairlines) ────────────────── */
 .lucide {
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
